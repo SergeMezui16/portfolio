@@ -1,129 +1,120 @@
 # Portfolio — Serge Mezui
 
-## Project Goal
-Personal developer portfolio for Serge Mezui — a single-page app with multilingual support (EN/FR, Mandarin planned) showcasing services, skills, projects, work history, and contact info. Includes a blog section.
+Personal site and blog. One page for the portfolio itself, a blog beside it,
+two languages (EN/FR), no backend.
 
-## Repository Structure
-```
-/                   Next.js portfolio (working branch — reference implementation)
-tanstack/           TanStack Start portfolio (active development target)
-locales/lang/       Source of truth for all translations (en.ts, fr.ts)
-public/images/      Project screenshots and company logos
-public/resume/      Resume PDFs (en-resume.pdf, fr-resume.pdf)
-```
+**The repository root is the application.** It is a TanStack Start app; there
+is no `tanstack/` subfolder any more, and the Next.js version that is online
+today lives on `master` and nowhere else. Work happens on `working`.
 
-## TanStack App (`tanstack/`)
+## Stack
 
-### Tech Stack
 | Concern | Choice |
 |---|---|
-| Framework | TanStack Start (Vite + React 19) |
-| Router | TanStack Router (file-based, `{-$locale}` pattern) |
+| Framework | TanStack Start (Vite 7 + React 19, Nitro output) |
+| Router | TanStack Router, file-based, `{-$locale}` optional segment |
 | i18n | intlayer + react-intlayer |
-| Styling | Tailwind CSS v4 + tw-animate-css |
-| Animations | framer-motion |
-| UI Primitives | Radix UI + shadcn/ui components |
-| Linting/Formatting | Biome |
-| Testing | Vitest + Testing Library |
+| Styling | Tailwind CSS v4, `@tailwindcss/typography`, tw-animate-css |
+| Animation | motion (framer-motion) |
+| UI primitives | Radix + shadcn/ui, vendored in `src/components/ui/` |
+| Lint / format | Biome — tabs, double quotes |
+| Tests | Vitest (`vitest.config.ts`, separate from the app config) |
 
-### Routing Convention
-Routes live under `src/routes/{-$locale}/`. The `{-$locale}` segment is an optional path param handled by intlayer — `/` redirects to `/en/`, `/fr/` switches locale.
+## Layout
 
-Key routes:
-- `/{-$locale}/` — main page (all sections)
-- `/{-$locale}/cv` — redirects to PDF resume
-- `/{-$locale}/blog` — blog post list
-- `/{-$locale}/blog/$slug` — blog post detail
-
-### i18n with intlayer
-Content dictionaries live in `src/contents/`. Each file exports a `Dictionary` satisfying object:
-```ts
-import type { Dictionary } from 'intlayer';
-import { t } from 'intlayer';
-
-const content = {
-  key: 'section-name',
-  content: { ... }
-} satisfies Dictionary;
-export default content;
+```
+content/blog/       articles, <slug>.<locale>.md
+vite/markdown.ts    build-time markdown → data (marked + shiki + sanitize-html)
+src/
+├── kernel/         cross-cutting; nothing here is about one page
+│   ├── config/     site URL, author, resume and social-image paths
+│   ├── i18n/       locale vocabulary, LocalizedLink, navigation, switcher
+│   ├── seo/        page metadata, JSON-LD, sitemap and feed renderers
+│   ├── shell/      header, navbar, menu, footer, social bar, 404
+│   └── theme/      theme provider and the light/dark control
+├── components/     shared presentational pieces
+│   ├── ui/         vendored shadcn — excluded from Biome, keep it that way
+│   ├── flags/ icons/ social/   traced SVG
+│   └── motion.tsx  MotionDiv / MotionSpan, the scroll reveal
+├── modules/        one folder per area of the site
+│   ├── home/       the six portfolio sections
+│   ├── blog/       model.ts, catalog.ts, screens/, components/
+│   └── resume/     the /cv redirect
+├── contents/       intlayer dictionaries, one per key
+└── routes/         thin: validate, load, set metadata, mount a screen
 ```
 
-In components, use the `useIntlayer('key')` hook. **Never use `next-international` imports** (`@/locales/server`, `@/locales/client`).
+A module owns its domain logic in `model.ts` (pure, tested beside it), says
+what the rest of the app may use in `index.ts`, and keeps its screens in
+`screens/`. A route never contains markup.
 
-### Color Theme (Purple)
-Primary color is purple. Matches Next.js version exactly:
-- Light: `hsl(260, 40%, 50%)`
-- Dark: `hsl(263.4, 70%, 50.4%)`
+Imports use `#/` (declared in `package.json` `imports` and `tsconfig.json`
+`paths`), not `@/`.
 
-Custom color `thirdly` (teal accent): `hsl(160, 75%, 64%)`
+## Routes
 
-### Custom Fonts
-- `font-ubuntu` — Ubuntu Regular — body text
-- `font-euro-stile` — Eurostile Bold — headings
-- `font-europa` — Europa — accent
-
-Font files are in `src/assets/fonts/`.
-
-### Custom Breakpoints
-- `tablet` → 840px
-- `laptop` → 1024px
-- `desktop` → 1280px
-
-Standard sm/md/lg/xl/2xl also available.
-
-### Animations
-All scroll-reveal animations use `MotionDiv` and `MotionSpan` wrapper components (`src/components/atom/`). These are thin framer-motion wrappers with `initial={{ opacity: 0, y: 55 }}` → `whileInView={{ opacity: 1, y: 0 }}`.
-
-### Page Sections (rendered in order on index route)
-1. `HomeCard` — profile photo, name, bio, CTA buttons
-2. `ServiceCard` — 6 services in a grid
-3. `SkillCard` — 4 skill categories
-4. `ProjectCard` — 5 projects with hover overlays
-5. `EnterpriseCard` — carousel of company logos
-6. `ContactCard` — phone, email, location, country, resume link
-
-### Image Handling
-Use plain `<img>` tags (no next/image). Images are imported as Vite asset modules or referenced from `/public/images/`.
-
-### Blog
-Articles are stored as Markdown files in `content/blog/`. Use Vite's `import.meta.glob` to discover them. The `marked` library renders MD to HTML. Each article file should have frontmatter (title, date, excerpt, tags, locale).
-
-### CV Route
-Reads locale from route params and redirects to the matching PDF:
-- EN: `/resume/en-resume.pdf`
-- FR: `/resume/fr-resume.pdf`
-
-### Analytics
-Matomo analytics — `src/lib/matomo.tsx`. No Vercel-specific analytics.
-
-## Development Commands (from `tanstack/` directory)
-```bash
-pnpm dev        # Start dev server on :3000
-pnpm build      # Build for production
-pnpm check      # Biome lint + format check
-pnpm test       # Vitest
-```
-
-## Skills to Use
-- **simplify**: Run after implementing a feature to spot dead code or unnecessary complexity
-- **security-review**: Run before shipping to catch XSS, injection, etc.
-- **less-permission-prompts**: Configure allowlist to reduce Bash permission prompts
-
-## Key Files
-| File | Purpose |
+| Path | What it is |
 |---|---|
-| `tanstack/src/routes/__root.tsx` | HTML shell, metadata, theme, fonts |
-| `tanstack/src/routes/{-$locale}/route.tsx` | Layout: Header + Outlet + Footer + Social |
-| `tanstack/src/routes/{-$locale}/index.tsx` | Main page — renders all section cards |
-| `tanstack/src/contents/app.content.ts` | Nav, footer, meta, lang switcher strings |
-| `tanstack/src/styles.css` | Global CSS, theme vars, font faces, container |
-| `tanstack/intlayer.config.ts` | Locale list (en, fr) |
-| `tanstack/vite.config.ts` | Vite + TanStack Start + intlayer plugins |
+| `/` · `/fr` | the portfolio, all sections |
+| `/blog` · `/fr/blog` | the list, filtered by `?tag=` |
+| `/blog/$slug` | an article |
+| `/cv` | 307 to the PDF for that language |
+| `/rss.xml` · `/fr/rss.xml` | the feed, one per language |
+| `/sitemap.xml` | every page in every language it exists in |
+| anything else | 404, with the frame and the right language |
 
-## What Is NOT Done Yet
-- Blog detail page full markdown rendering
-- Mandarin (zh) locale
-- Dark mode toggle UI
-- OG image generation
-- PWA manifest
-- Sitemap / robots.txt
+The default language has **no prefix**: `/blog`, not `/en/blog`. Those URLs are
+already indexed. `src/kernel/i18n/locales.ts` is the single place that knows
+this, and a test fails if its locale list drifts from `intlayer.config.ts`.
+
+## Writing a post
+
+Create `content/blog/<slug>.en.md` and `content/blog/<slug>.fr.md` — same
+slug, one file per language. A reader gets their own language when it exists
+and the English one otherwise, with a notice on the page saying so.
+
+```yaml
+---
+title: ...
+date: 2026-11-18     # a future date keeps the post unpublished
+excerpt: ...         # the list and the feed both use this
+tags: [tanstack, react]
+locale: en
+draft: false
+---
+```
+
+Markdown is compiled by `vite/markdown.ts` **at build time**: frontmatter with
+gray-matter, HTML with marked, highlighting with shiki (both themes at once,
+as CSS variables), then sanitize-html. No markdown parser reaches the browser.
+
+## Commands
+
+```bash
+pnpm dev        # dev server on :3000
+pnpm verify     # check + typecheck + test + build — run this before pushing
+pnpm check:fix  # biome, with fixes
+pnpm test
+pnpm build
+```
+
+`src/components/ui/` is excluded from Biome so `shadcn add --diff` keeps
+working. It was reformatted once, when the whole repository moved to `#/`
+imports; nothing has touched it since and nothing should.
+
+## Known
+
+- **404s look wrong in `pnpm dev`.** Nitro's dev middleware answers "Cannot
+  GET" instead of letting the app render. The built server is correct — check
+  a 404 with `pnpm build && node .output/server/index.mjs`.
+- `SITE_URL` in `src/kernel/config/site.ts` is `sergemezui.dev`, while `.env`
+  still carries `sergemezui.com`. The metadata, the sitemap and the feed all
+  read the former.
+- No deployment target is configured; Nitro falls back to `node-server`.
+
+## Not done
+
+- `master` → `main` rename
+- Mandarin (zh)
+- Generated OG images per article
+- Pagination on the blog list (fine under ~20 posts)
