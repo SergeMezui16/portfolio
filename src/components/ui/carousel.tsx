@@ -11,7 +11,7 @@ import {
   type HTMLAttributes,
   type KeyboardEvent,
 } from 'react';
-import { cn } from '@/lib/utils';
+import { cn } from '#/lib/utils';
 import { Button } from './button';
 
 type CarouselApi = UseEmblaCarouselType[1];
