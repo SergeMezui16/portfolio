@@ -9,13 +9,20 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as Char123LocaleChar125RouteRouteImport } from './routes/{-$locale}/route'
 import { Route as Char123LocaleChar125IndexRouteImport } from './routes/{-$locale}/index'
+import { Route as Char123LocaleChar125RssDotxmlRouteImport } from './routes/{-$locale}/rss[.]xml'
 import { Route as Char123LocaleChar125CvRouteImport } from './routes/{-$locale}/cv'
-import { Route as Char123LocaleChar125404RouteImport } from './routes/{-$locale}/404'
+import { Route as Char123LocaleChar125SplatRouteImport } from './routes/{-$locale}/$'
 import { Route as Char123LocaleChar125BlogIndexRouteImport } from './routes/{-$locale}/blog/index'
 import { Route as Char123LocaleChar125BlogSlugRouteImport } from './routes/{-$locale}/blog/$slug'
 
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const Char123LocaleChar125RouteRoute =
   Char123LocaleChar125RouteRouteImport.update({
     id: '/{-$locale}',
@@ -28,16 +35,23 @@ const Char123LocaleChar125IndexRoute =
     path: '/',
     getParentRoute: () => Char123LocaleChar125RouteRoute,
   } as any)
+const Char123LocaleChar125RssDotxmlRoute =
+  Char123LocaleChar125RssDotxmlRouteImport.update({
+    id: '/rss.xml',
+    path: '/rss.xml',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 const Char123LocaleChar125CvRoute = Char123LocaleChar125CvRouteImport.update({
   id: '/cv',
   path: '/cv',
   getParentRoute: () => Char123LocaleChar125RouteRoute,
 } as any)
-const Char123LocaleChar125404Route = Char123LocaleChar125404RouteImport.update({
-  id: '/404',
-  path: '/404',
-  getParentRoute: () => Char123LocaleChar125RouteRoute,
-} as any)
+const Char123LocaleChar125SplatRoute =
+  Char123LocaleChar125SplatRouteImport.update({
+    id: '/$',
+    path: '/$',
+    getParentRoute: () => Char123LocaleChar125RouteRoute,
+  } as any)
 const Char123LocaleChar125BlogIndexRoute =
   Char123LocaleChar125BlogIndexRouteImport.update({
     id: '/blog/',
@@ -53,15 +67,19 @@ const Char123LocaleChar125BlogSlugRoute =
 
 export interface FileRoutesByFullPath {
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
-  '/{-$locale}/404': typeof Char123LocaleChar125404Route
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/{-$locale}/$': typeof Char123LocaleChar125SplatRoute
   '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
+  '/{-$locale}/rss.xml': typeof Char123LocaleChar125RssDotxmlRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/blog/$slug': typeof Char123LocaleChar125BlogSlugRoute
   '/{-$locale}/blog': typeof Char123LocaleChar125BlogIndexRoute
 }
 export interface FileRoutesByTo {
-  '/{-$locale}/404': typeof Char123LocaleChar125404Route
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/{-$locale}/$': typeof Char123LocaleChar125SplatRoute
   '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
+  '/{-$locale}/rss.xml': typeof Char123LocaleChar125RssDotxmlRoute
   '/{-$locale}': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/blog/$slug': typeof Char123LocaleChar125BlogSlugRoute
   '/{-$locale}/blog': typeof Char123LocaleChar125BlogIndexRoute
@@ -69,8 +87,10 @@ export interface FileRoutesByTo {
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/{-$locale}': typeof Char123LocaleChar125RouteRouteWithChildren
-  '/{-$locale}/404': typeof Char123LocaleChar125404Route
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/{-$locale}/$': typeof Char123LocaleChar125SplatRoute
   '/{-$locale}/cv': typeof Char123LocaleChar125CvRoute
+  '/{-$locale}/rss.xml': typeof Char123LocaleChar125RssDotxmlRoute
   '/{-$locale}/': typeof Char123LocaleChar125IndexRoute
   '/{-$locale}/blog/$slug': typeof Char123LocaleChar125BlogSlugRoute
   '/{-$locale}/blog/': typeof Char123LocaleChar125BlogIndexRoute
@@ -79,23 +99,29 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/{-$locale}'
-    | '/{-$locale}/404'
+    | '/sitemap.xml'
+    | '/{-$locale}/$'
     | '/{-$locale}/cv'
+    | '/{-$locale}/rss.xml'
     | '/{-$locale}/'
     | '/{-$locale}/blog/$slug'
     | '/{-$locale}/blog'
   fileRoutesByTo: FileRoutesByTo
   to:
-    | '/{-$locale}/404'
+    | '/sitemap.xml'
+    | '/{-$locale}/$'
     | '/{-$locale}/cv'
+    | '/{-$locale}/rss.xml'
     | '/{-$locale}'
     | '/{-$locale}/blog/$slug'
     | '/{-$locale}/blog'
   id:
     | '__root__'
     | '/{-$locale}'
-    | '/{-$locale}/404'
+    | '/sitemap.xml'
+    | '/{-$locale}/$'
     | '/{-$locale}/cv'
+    | '/{-$locale}/rss.xml'
     | '/{-$locale}/'
     | '/{-$locale}/blog/$slug'
     | '/{-$locale}/blog/'
@@ -103,10 +129,18 @@ export interface FileRouteTypes {
 }
 export interface RootRouteChildren {
   Char123LocaleChar125RouteRoute: typeof Char123LocaleChar125RouteRouteWithChildren
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/{-$locale}': {
       id: '/{-$locale}'
       path: '/{-$locale}'
@@ -121,6 +155,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125IndexRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
+    '/{-$locale}/rss.xml': {
+      id: '/{-$locale}/rss.xml'
+      path: '/rss.xml'
+      fullPath: '/{-$locale}/rss.xml'
+      preLoaderRoute: typeof Char123LocaleChar125RssDotxmlRouteImport
+      parentRoute: typeof Char123LocaleChar125RouteRoute
+    }
     '/{-$locale}/cv': {
       id: '/{-$locale}/cv'
       path: '/cv'
@@ -128,11 +169,11 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Char123LocaleChar125CvRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
-    '/{-$locale}/404': {
-      id: '/{-$locale}/404'
-      path: '/404'
-      fullPath: '/{-$locale}/404'
-      preLoaderRoute: typeof Char123LocaleChar125404RouteImport
+    '/{-$locale}/$': {
+      id: '/{-$locale}/$'
+      path: '/$'
+      fullPath: '/{-$locale}/$'
+      preLoaderRoute: typeof Char123LocaleChar125SplatRouteImport
       parentRoute: typeof Char123LocaleChar125RouteRoute
     }
     '/{-$locale}/blog/': {
@@ -153,8 +194,9 @@ declare module '@tanstack/react-router' {
 }
 
 interface Char123LocaleChar125RouteRouteChildren {
-  Char123LocaleChar125404Route: typeof Char123LocaleChar125404Route
+  Char123LocaleChar125SplatRoute: typeof Char123LocaleChar125SplatRoute
   Char123LocaleChar125CvRoute: typeof Char123LocaleChar125CvRoute
+  Char123LocaleChar125RssDotxmlRoute: typeof Char123LocaleChar125RssDotxmlRoute
   Char123LocaleChar125IndexRoute: typeof Char123LocaleChar125IndexRoute
   Char123LocaleChar125BlogSlugRoute: typeof Char123LocaleChar125BlogSlugRoute
   Char123LocaleChar125BlogIndexRoute: typeof Char123LocaleChar125BlogIndexRoute
@@ -162,8 +204,9 @@ interface Char123LocaleChar125RouteRouteChildren {
 
 const Char123LocaleChar125RouteRouteChildren: Char123LocaleChar125RouteRouteChildren =
   {
-    Char123LocaleChar125404Route: Char123LocaleChar125404Route,
+    Char123LocaleChar125SplatRoute: Char123LocaleChar125SplatRoute,
     Char123LocaleChar125CvRoute: Char123LocaleChar125CvRoute,
+    Char123LocaleChar125RssDotxmlRoute: Char123LocaleChar125RssDotxmlRoute,
     Char123LocaleChar125IndexRoute: Char123LocaleChar125IndexRoute,
     Char123LocaleChar125BlogSlugRoute: Char123LocaleChar125BlogSlugRoute,
     Char123LocaleChar125BlogIndexRoute: Char123LocaleChar125BlogIndexRoute,
@@ -176,6 +219,7 @@ const Char123LocaleChar125RouteRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   Char123LocaleChar125RouteRoute: Char123LocaleChar125RouteRouteWithChildren,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

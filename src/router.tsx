@@ -1,10 +1,11 @@
-import { createRouter } from '@tanstack/react-router';
-import { routeTree } from './routeTree.gen';
+import { createRouter } from "@tanstack/react-router";
+import { NotFoundPage } from "#/kernel/shell";
+import { routeTree } from "./routeTree.gen";
 
 export function getRouter() {
-  return createRouter({
-    routeTree,
-    scrollRestoration: true,
-    defaultNotFoundComponent: () => <div>Hello "/-$locale/404"!</div>
-  })
+	return createRouter({
+		routeTree,
+		scrollRestoration: true,
+		defaultNotFoundComponent: NotFoundPage,
+	});
 }

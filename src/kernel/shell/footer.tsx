@@ -1,18 +1,20 @@
-import { MotionDiv, SergeMezui } from '../atom';
-import data from '@/assets/img/pasker.png';
-import { useIntlayer } from 'react-intlayer';
+import { useIntlayer } from "react-intlayer";
+import pasker from "#/assets/img/pasker.png";
+import { MotionDiv } from "#/components/motion";
+import { Wordmark } from "./wordmark";
 
 export const Footer = () => {
-  const content = useIntlayer('app');
-  return (
-    <div className="h-1/2 pb-10 bg-card border-t">
-      <MotionDiv className="container p-10 flex flex-col gap-4 tablet:flex-row justify-between items-center">
-        <SergeMezui />
-        <div className="font-mono flex items-center gap-2">
-          <span>{content.footer.powered}</span>
-          <img src={data} alt="Pasker Logo" className="w-32" />
-        </div>
-      </MotionDiv>
-    </div>
-  );
+	const content = useIntlayer("app");
+
+	return (
+		<footer className="border-t bg-card pb-10">
+			<MotionDiv className="container flex flex-col items-center justify-between gap-4 p-10 tablet:flex-row">
+				<Wordmark />
+				<div className="flex items-center gap-2 font-mono">
+					<span>{content.footer.powered}</span>
+					<img alt="Pasker" className="w-32" src={pasker} />
+				</div>
+			</MotionDiv>
+		</footer>
+	);
 };

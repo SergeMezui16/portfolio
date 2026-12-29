@@ -1,5 +1,6 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
+@plugin '@tailwindcss/typography';
 
 @custom-variant dark (&:is(.dark *));
 
@@ -147,4 +148,46 @@
   @media (min-width: 640px) {
     padding-inline: 2rem;
   }
+}
+
+/* ── Article prose ──────────────────────────────────── */
+/* Headings are link targets; the header is fixed and would cover them. */
+.prose :is(h1, h2, h3, h4) {
+  scroll-margin-top: 7rem;
+}
+
+/*
+ * Shiki emits both themes at once as custom properties, so a code block holds
+ * one copy of the markup and the page picks the colours. Without the dark
+ * rule below, the light theme's foreground would stay on a dark background.
+ */
+.shiki,
+.shiki span {
+  color: var(--shiki-light);
+  background-color: var(--shiki-light-bg);
+}
+
+.dark .shiki,
+.dark .shiki span {
+  color: var(--shiki-dark);
+  background-color: var(--shiki-dark-bg);
+}
+
+.prose pre.shiki {
+  overflow-x: auto;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+/* Inside a highlighted block the inline-code styling fights the theme. */
+.prose pre.shiki code {
+  background: none;
+  padding: 0;
+  font-weight: inherit;
+}
+
+.prose pre.shiki code::before,
+.prose pre.shiki code::after {
+  content: none;
 }

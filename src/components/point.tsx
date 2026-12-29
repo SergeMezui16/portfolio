@@ -1,1 +1,2 @@
-export const Point = () => <span className='w-2 h-2 inline-block bg-primary mx-1'></span>
+/** The small square that stands in for a bullet across the site. */
+export const Point = () => <span className="mx-1 inline-block h-2 w-2 bg-primary" />;

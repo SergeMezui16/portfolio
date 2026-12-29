@@ -1,38 +1,48 @@
-import { MotionSpan } from '../atom';
-import { useMemo } from 'react';
-import { IntlayerNode, useIntlayer } from 'react-intlayer';
-import { Link } from '@tanstack/react-router';
+import { useIntlayer } from "react-intlayer";
+import { MotionSpan } from "#/components/motion";
+import { LocalizedLink, type To } from "#/kernel/i18n";
 
-export const Menu = ({ onClick }: { onClick?: () => void }) => {
-  const content = useIntlayer('app');
+interface MenuLink {
+	key: string;
+	label: React.ReactNode;
+	to: To;
+	hash?: string;
+}
 
+/**
+ * The site's navigation. Two of these entries are sections of the home page
+ * rather than pages of their own, which is why they carry a hash: the reader
+ * does not care about the distinction and should not have to.
+ */
+export const Menu = ({ onNavigate }: { onNavigate?: () => void }) => {
+	const content = useIntlayer("app");
 
-  const links = useMemo(
-    () =>
-      [
-        { label: content.links.home, href: '/#home' },
-        { label: content.links.blog, href: '/blog' },
-        // { label: t("nav.service"), href: "/#service" },
-        // { label: t("nav.skill"), href: "/#skill" },
-        // { label: t("nav.project"), href: "/#project" },
-        { label: content.links.cv, href: '/cv' },
-        { label: content.links.contact, href: '/#contact' },
-      ] satisfies { label: IntlayerNode; href: string }[],
-    [content]
-  );
+	const links: MenuLink[] = [
+		{ key: "home", label: content.links.home, to: "/" },
+		{ key: "blog", label: content.links.blog, to: "/blog" },
+		{ key: "cv", label: content.links.cv, to: "/cv" },
+		{ key: "contact", label: content.links.contact, to: "/", hash: "contact" },
+	];
 
-  return (
-    <ul className="flex flex-col tablet:flex-row gap-8 text-4xl tablet:text-2xl items-center">
-      {links.map((link) => (
-        <li onClick={onClick} className="group cursor-pointer" key={link.href}>
-          <MotionSpan className="group cursor-pointer flex flex-col">
-            <Link activeProps={{ className: `text-primary/70` }} className="font-euro-stile font-thin text-2xl" to={link.href}>
-              {link.label}
-            </Link>
-            <span className="hidden border-white bg-primary tablet:inline w-0 h-2 opacity-0 border group-hover:w-3/4 group-hover:opacity-100 transition-all"></span>
-          </MotionSpan>
-        </li>
-      ))}
-    </ul>
-  );
+	return (
+		<ul className="flex flex-col items-center gap-8 text-4xl tablet:flex-row tablet:text-2xl">
+			{links.map((link) => (
+				<li className="group" key={link.key}>
+					<MotionSpan className="flex cursor-pointer flex-col">
+						<LocalizedLink
+							activeOptions={{ exact: true, includeHash: true }}
+							activeProps={{ className: "text-primary/70" }}
+							className="font-euro-stile font-thin text-2xl"
+							hash={link.hash}
+							onClick={onNavigate}
+							to={link.to}
+						>
+							{link.label}
+						</LocalizedLink>
+						<span className="hidden h-2 w-0 border border-white bg-primary opacity-0 transition-all tablet:inline group-hover:w-3/4 group-hover:opacity-100" />
+					</MotionSpan>
+				</li>
+			))}
+		</ul>
+	);
 };
