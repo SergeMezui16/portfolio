@@ -12,8 +12,12 @@ export interface GridPatternProps extends SVGProps<SVGSVGElement> {
 }
 
 /**
- * The faint grid behind every page. Purely decorative, so it is hidden from
- * assistive technology rather than given a label nobody wants read out.
+ * The faint grid behind every page. Its colour is a token rather than a grey
+ * from the palette, so the dark theme gets a grid that belongs to it instead
+ * of the same light grey at a lower opacity.
+ *
+ * Purely decorative, so it is hidden from assistive technology rather than
+ * given a label nobody wants read out.
  */
 export function GridPattern({
 	width = 40,
@@ -31,7 +35,7 @@ export function GridPattern({
 		<svg
 			aria-hidden="true"
 			className={cn(
-				"pointer-events-none absolute inset-0 h-full w-full fill-gray-400/30 stroke-gray-400/30",
+				"pointer-events-none absolute inset-0 h-full w-full fill-grid stroke-grid",
 				className,
 			)}
 			{...props}

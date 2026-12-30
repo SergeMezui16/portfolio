@@ -8,31 +8,40 @@ export const HeroSection = () => {
 	const t = useIntlayer("home");
 
 	return (
-		<div className="container min-h-screen flex items-center justify-center" id="home">
-			<div className="flex flex-col tablet:flex-row">
-				<MotionDiv className="w-full items-end tablet:items-center justify-center flex">
+		<div className="container flex min-h-dvh items-center justify-center pt-24 pb-32" id="home">
+			<div className="flex flex-col items-center gap-10 tablet:flex-row tablet:gap-16">
+				<MotionDiv className="flex w-full items-center justify-center">
 					<img
-						className="w-[124px] h-[124px] md:w-[184px] md:h-[184px] tablet:w-[344px] tablet:h-[344px] rounded-full shadow-lg shadow-primary mb-8 tablet:mb-0 transition-all hover:scale-105 object-cover"
-						src={photoOriginal}
 						alt="Serge Mezui"
-						width={1080}
+						className="size-31 rounded-full object-cover shadow-lg shadow-primary/40 transition-transform duration-300 ease-out hover:scale-105 tablet:size-62 desktop:size-80"
 						height={1080}
+						src={photoOriginal}
+						width={1080}
 					/>
 				</MotionDiv>
-				<MotionDiv className="w-full tablet:text-end flex flex-col tablet:gap-3 gap-6 text-center">
-					<h1 className="tablet:text-8xl md:text-6xl text-3xl font-bold">
+				<MotionDiv className="flex w-full flex-col gap-6 text-center tablet:gap-4 tablet:text-end">
+					<h1 className="text-balance font-bold text-4xl tablet:text-6xl desktop:text-7xl">
 						{t.name}
 						<span className="text-primary">.</span>
 					</h1>
-					<p className="text-lg md:text-xl text-secondary-foreground">{t.bio}</p>
+					<p className="text-pretty text-lg tablet:text-xl">{t.bio}</p>
 					<p className="text-muted-foreground">{t.nickName}</p>
-					<div className="flex gap-2 tablet:justify-end justify-center">
-						<LocalizedLink rel="noopener noreferrer" target="_blank" to="/cv">
-							<Button>{t.cv}</Button>
-						</LocalizedLink>
-						<LocalizedLink hash="service" to="/">
-							<Button variant="secondary">{t.next}</Button>
-						</LocalizedLink>
+					{/*
+					 * `asChild` rather than a `<Button>` wrapped in a link: the
+					 * wrapped version put a button inside an anchor, which is
+					 * invalid, and left a clickable margin around the control.
+					 */}
+					<div className="flex justify-center gap-3 tablet:justify-end">
+						<Button asChild size="lg">
+							<LocalizedLink rel="noopener noreferrer" target="_blank" to="/cv">
+								{t.cv}
+							</LocalizedLink>
+						</Button>
+						<Button asChild size="lg" variant="outline">
+							<LocalizedLink hash="service" to="/">
+								{t.next}
+							</LocalizedLink>
+						</Button>
 					</div>
 				</MotionDiv>
 			</div>

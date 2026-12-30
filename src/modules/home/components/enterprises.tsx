@@ -1,8 +1,8 @@
 import autoplay from "embla-carousel-autoplay";
 import { useRef } from "react";
 import { useIntlayer } from "react-intlayer";
-import { MotionDiv } from "#/components/motion";
 import { Carousel, CarouselContent, CarouselItem } from "#/components/ui/carousel";
+import { Section, SectionHeading } from "./section";
 
 const data = [
 	{ name: "It-Grafik", image: "/images/it-grafik-logo.png" },
@@ -15,34 +15,23 @@ export const EnterprisesSection = () => {
 	const t = useIntlayer("enterprise");
 
 	return (
-		<div className="min-h-screen flex items-center py-10" id="enterprise">
-			<div className="container">
-				<MotionDiv className="my-10 text-center tablet:text-start">
-					<h1 className="text-6xl font-bold break-all">
-						{t.title}
-						<span className="text-primary">.</span>
-					</h1>
-					<p className="my-1 italic text-primary">{t.question}</p>
-				</MotionDiv>
-				<Carousel
-					plugins={[plugin.current]}
-					onMouseEnter={plugin.current.stop}
-					onMouseLeave={plugin.current.reset}
-					className="mx-auto w-fit"
-				>
-					<CarouselContent>
-						{data.map((e) => (
-							<CarouselItem
-								key={e.name}
-								className="flex flex-col gap-5 justify-center items-center"
-							>
-								<img src={e.image} className="rounded w-[200px]" alt={e.name} title={e.name} />
-								<p className="font-bold italic text-muted-foreground">{e.name}</p>
-							</CarouselItem>
-						))}
-					</CarouselContent>
-				</Carousel>
-			</div>
-		</div>
+		<Section id="enterprise">
+			<SectionHeading question={t.question} title={t.title} />
+			<Carousel
+				className="mx-auto w-fit"
+				onMouseEnter={plugin.current.stop}
+				onMouseLeave={plugin.current.reset}
+				plugins={[plugin.current]}
+			>
+				<CarouselContent>
+					{data.map((e) => (
+						<CarouselItem className="flex flex-col items-center justify-center gap-4" key={e.name}>
+							<img alt={e.name} className="w-50 rounded-lg" src={e.image} title={e.name} />
+							<p className="font-bold text-muted-foreground italic">{e.name}</p>
+						</CarouselItem>
+					))}
+				</CarouselContent>
+			</Carousel>
+		</Section>
 	);
 };

@@ -12,9 +12,9 @@ import {
 
 /**
  * Where the posts come from. `vite/markdown.ts` has already turned every file
- * under `content/blog/` into data, so this module only has to gather them —
- * and it is the single place in the application that knows the articles are
- * files at all.
+ * under `content/blog/` into data, so this module only has to gather them.
+ * It is the single place in the application that knows the articles are files
+ * at all.
  */
 
 const modules = import.meta.glob<Post>("/content/blog/*.md", {
@@ -61,8 +61,9 @@ export function suggestionsFor(post: Post, locale: Locale, limit = 3): PostSumma
 }
 
 /**
- * One row per article, whatever its languages — what the sitemap iterates
- * over. The date is the most recent of its translations, since that is when
+ * One row per article, whatever its languages, which is what the sitemap
+ * iterates over. The date is the most recent of its translations, because that
+ * is when
  * the page a crawler sees last changed.
  */
 export function publishedArticles(): {

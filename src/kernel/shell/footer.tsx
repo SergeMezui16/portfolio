@@ -7,7 +7,7 @@ export const Footer = () => {
 	const content = useIntlayer("app");
 
 	return (
-		<footer className="border-t bg-card pb-10">
+		<footer className="relative z-10 border-t bg-card pb-20">
 			<MotionDiv className="container flex flex-col items-center justify-between gap-4 p-10 tablet:flex-row">
 				<Wordmark />
 				<div className="flex items-center gap-2 font-mono">

@@ -13,7 +13,7 @@ export const Route = createFileRoute("/{-$locale}/$")({
 	},
 	head: ({ params }) =>
 		pageMeta({
-			title: "404 — Serge Mezui",
+			title: "404 · Serge Mezui",
 			description: "",
 			locale: resolveLocale(params.locale),
 			path: "/404",

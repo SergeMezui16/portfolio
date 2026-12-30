@@ -68,7 +68,7 @@ const THEMES = { light: "github-light", dark: "github-dark" } as const;
 /** Words a minute. Deliberately conservative: these are technical posts. */
 const WORDS_PER_MINUTE = 200;
 
-/** What the sanitiser lets through — Shiki's own markup, and nothing more. */
+/** What the sanitiser lets through: Shiki's own markup, and nothing more. */
 const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
 	allowedTags: [
 		...sanitizeHtml.defaults.allowedTags,

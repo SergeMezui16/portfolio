@@ -4,8 +4,8 @@ import { absoluteUrl, LOCALES, type Locale, localePath } from "#/kernel/i18n/loc
 /**
  * One place that decides what a page says about itself. Every route calls
  * `pageMeta` from its `head()` rather than hand-writing tags, because the
- * parts that are easy to forget — the canonical URL, the `hreflang` pairs, the
- * Twitter card — are exactly the parts a crawler reads.
+ * parts that are easy to forget (the canonical URL, the `hreflang` pairs, the
+ * Twitter card) are exactly the parts a crawler reads.
  */
 
 export interface PageMetaInput {
@@ -20,7 +20,7 @@ export interface PageMetaInput {
 	/** `yyyy-mm-dd`, for an article. */
 	publishedAt?: string;
 	tags?: string[];
-	/** Keeps a page out of the index — a redirect shell, an error page. */
+	/** Keeps a page out of the index: a redirect shell, an error page. */
 	noIndex?: boolean;
 }
 
@@ -84,7 +84,7 @@ export function pageMeta(input: PageMetaInput): {
 	const links: LinkTag[] = [{ rel: "canonical", href: canonical }];
 
 	// Every translation of this page points at every other one, itself
-	// included — which is what the specification asks for — plus the
+	// included, which is what the specification asks for, plus the
 	// `x-default` a search engine uses when it cannot guess.
 	for (const locale of LOCALES) {
 		links.push({

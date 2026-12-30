@@ -28,18 +28,20 @@ export const Menu = ({ onNavigate }: { onNavigate?: () => void }) => {
 		<ul className="flex flex-col items-center gap-8 text-4xl tablet:flex-row tablet:text-2xl">
 			{links.map((link) => (
 				<li className="group" key={link.key}>
-					<MotionSpan className="flex cursor-pointer flex-col">
+					<MotionSpan className="flex flex-col items-center tablet:items-start">
 						<LocalizedLink
 							activeOptions={{ exact: true, includeHash: true }}
-							activeProps={{ className: "text-primary/70" }}
-							className="font-euro-stile font-thin text-2xl"
+							activeProps={{ className: "text-primary" }}
+							className="font-euro-stile font-thin"
 							hash={link.hash}
 							onClick={onNavigate}
 							to={link.to}
 						>
 							{link.label}
 						</LocalizedLink>
-						<span className="hidden h-2 w-0 border border-white bg-primary opacity-0 transition-all tablet:inline group-hover:w-3/4 group-hover:opacity-100" />
+						{/* The underline grows on hover; it is decoration, so it is hidden on
+						    a phone, where there is no hover to grow it. */}
+						<span className="hidden h-1 w-0 rounded-full bg-primary opacity-0 transition-[width,opacity] duration-200 ease-out tablet:inline group-hover:w-3/4 group-hover:opacity-100" />
 					</MotionSpan>
 				</li>
 			))}

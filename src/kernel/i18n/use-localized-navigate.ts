@@ -6,7 +6,7 @@ import { LOCALE_ROUTE } from "./localized-link";
 
 /**
  * Navigation that keeps the current language. Callers give a path as a reader
- * would write it — `/blog`, `/cv` — and the locale segment is added here, so
+ * would write it (`/blog`, `/cv`), and the locale segment is added here, so
  * no screen has to remember that the route tree is prefixed.
  */
 

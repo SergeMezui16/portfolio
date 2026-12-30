@@ -4,9 +4,9 @@ import type { CompiledPost, PostHeading } from "../../../vite/markdown";
 /**
  * What the blog is, independently of where its files live or how they are
  * drawn. `vite/markdown.ts` produces a `CompiledPost` per file at build time;
- * everything below is the reasoning applied to that pile — which posts a
- * reader of a given language sees, in what order, and which ones sit next to
- * each other at the bottom of a page.
+ * everything below is the reasoning applied to that pile: which posts a reader
+ * of a given language sees, in what order, and which ones sit next to each
+ * other at the bottom of a page.
  */
 
 export type Post = CompiledPost;

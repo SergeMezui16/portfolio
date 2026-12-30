@@ -31,7 +31,7 @@
 
 /* ── Theme variables ────────────────────────────────── */
 :root {
-  --background: hsl(0 0% 100%);
+  --background: hsl(220 20% 98%);
   --foreground: hsl(224 71.4% 4.1%);
   --card: hsl(0 0% 100%);
   --card-foreground: hsl(224 71.4% 4.1%);
@@ -52,13 +52,14 @@
   --border: hsl(220 13% 91%);
   --input: hsl(220 13% 91%);
   --ring: hsl(262.1 83.3% 57.8%);
+  --grid: hsl(220 13% 87%);
   --radius: 1.5rem;
 }
 
 .dark {
   --background: hsl(224 71.4% 4.1%);
   --foreground: hsl(210 20% 98%);
-  --card: hsl(224 71.4% 4.1%);
+  --card: hsl(224 45% 7.5%);
   --card-foreground: hsl(210 20% 98%);
   --popover: hsl(224 71.4% 4.1%);
   --popover-foreground: hsl(210 20% 98%);
@@ -66,6 +67,8 @@
   --primary-foreground: hsl(210 20% 98%);
   --secondary: hsl(215 27.9% 16.9%);
   --secondary-foreground: hsl(210 20% 98%);
+  --thirdly: hsl(160 75% 64%);
+  --thirdly-foreground: hsl(220.9 39.3% 11%);
   --muted: hsl(215 27.9% 16.9%);
   --muted-foreground: hsl(217.9 10.6% 64.9%);
   --accent: hsl(215 27.9% 16.9%);
@@ -75,6 +78,7 @@
   --border: hsl(215 27.9% 16.9%);
   --input: hsl(215 27.9% 16.9%);
   --ring: hsl(263.4 70% 50.4%);
+  --grid: hsl(215 25% 20%);
 }
 
 /* ── Tailwind v4 theme mapping ──────────────────────── */
@@ -100,6 +104,16 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-grid: var(--grid);
+
+  /*
+   * The built-in curves are too soft to read as intentional. Replacing the
+   * tokens rather than adding new ones means every `ease-out` already written,
+   * the vendored components included, gets the stronger curve for free.
+   */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -136,6 +150,64 @@
   h1, h2, h3, h4, h5 {
     font-family: var(--font-euro-stile), sans-serif;
     font-weight: 700;
+  }
+
+  /*
+   * Large type reads too loose as it grows and too tight as it shrinks, so the
+   * tracking follows the size instead of being set once.
+   */
+  h1 {
+    letter-spacing: -0.02em;
+  }
+}
+
+/* ── Interaction ────────────────────────────────────── */
+/*
+ * `ui/` is vendored and is not edited, so these rules aim at the `data-slot`
+ * the components already carry. A button answers the press by giving way a
+ * little; a control that opens a surface does not, because the surface
+ * appearing is the answer and two reactions to one click read as a stutter.
+ */
+[data-slot='button']:active:not([aria-haspopup]),
+[data-slot='badge'][href]:active {
+  scale: 0.97;
+}
+
+/*
+ * Under a finger every control gets 40 px in both directions. This is about
+ * the pointer, not the width of the screen: a tablet is wide and still has no
+ * mouse.
+ */
+@media (pointer: coarse) {
+  [data-slot='button'],
+  [data-slot='select-trigger'],
+  [data-slot='select-item'] {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+  }
+}
+
+/*
+ * Reduced motion is not "no motion": the fade stays, because it says an
+ * element has arrived. What goes is the travel and the zoom, which is the part
+ * that causes motion sickness.
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    --tw-enter-translate-x: 0 !important;
+    --tw-enter-translate-y: 0 !important;
+    --tw-exit-translate-x: 0 !important;
+    --tw-exit-translate-y: 0 !important;
+    --tw-enter-scale: 1 !important;
+    --tw-exit-scale: 1 !important;
+    --tw-enter-rotate: 0 !important;
+    --tw-exit-rotate: 0 !important;
+  }
+
+  html {
+    scroll-behavior: auto;
   }
 }
 

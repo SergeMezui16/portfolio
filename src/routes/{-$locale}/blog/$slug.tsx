@@ -23,7 +23,7 @@ export const Route = createFileRoute("/{-$locale}/blog/$slug")({
 		if (!loaderData) return {};
 		const { post } = loaderData;
 		return pageMeta({
-			title: `${post.title} — Serge Mezui`,
+			title: `${post.title} · Serge Mezui`,
 			description: post.excerpt,
 			locale: resolveLocale(params.locale),
 			path: `/blog/${post.slug}`,

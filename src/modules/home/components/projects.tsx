@@ -2,7 +2,7 @@ import { ExternalLinkIcon } from "lucide-react";
 import { useIntlayer } from "react-intlayer";
 import { MotionDiv } from "#/components/motion";
 import { Button } from "#/components/ui/button";
-import { cn } from "#/lib/utils";
+import { Section, SectionHeading } from "./section";
 
 export const ProjectsSection = () => {
 	const t = useIntlayer("project");
@@ -48,45 +48,51 @@ export const ProjectsSection = () => {
 	}[];
 
 	return (
-		<div className="min-h-screen flex items-center bg-primary py-10" id="project">
-			<div className="container">
-				<MotionDiv className="my-10 text-center tablet:text-start">
-					<h1 className="text-6xl font-bold break-all">
-						{t.title}
-						<span className="text-primary-foreground">.</span>
-					</h1>
-					<p className="my-1 italic text-primary-foreground">{t.question}</p>
-				</MotionDiv>
-				<div>
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20 tablet:mb-0">
-						{data.map((project) => (
-							<MotionDiv
-								key={project.name}
-								className={cn(
-									"rounded cursor-pointer flex items-center justify-center text-center group relative",
-								)}
-							>
-								<img src={project.image} className="w-full h-full rounded" alt={project.name} />
-								<div
-									className={cn(
-										"opacity-0 group-hover:opacity-100 flex flex-col gap-2 absolute rounded w-full h-full items-center justify-center backdrop-blur-lg bg-gray-900/80 text-secondary transition-all p-4",
-										!project.link && "group-hover:opacity-50",
-									)}
-								>
-									<p>{project.description}</p>
-									{project.link && (
-										<a href={project.link} target="_blank" rel="noopener noreferrer">
-											<Button className="rounded-full">
-												{t.visit} {project.name} <ExternalLinkIcon className="w-3 h-3 stroke-1" />
-											</Button>
-										</a>
-									)}
-								</div>
-							</MotionDiv>
-						))}
-					</div>
-				</div>
+		<Section id="project" tone="primary">
+			<SectionHeading question={t.question} title={t.title} tone="primary" />
+			{/*
+			 * The description and the link used to live in an overlay that only
+			 * appeared on hover, which meant a phone could neither read the one
+			 * nor reach the other. They are part of the card now.
+			 */}
+			<div className="grid grid-cols-1 gap-6 tablet:grid-cols-2 desktop:grid-cols-3">
+				{data.map((project) => (
+					<MotionDiv
+						className="flex flex-col overflow-hidden rounded-lg bg-card text-card-foreground shadow-sm"
+						key={project.name}
+					>
+						<img
+							alt={project.name}
+							className="aspect-video w-full border-b object-cover"
+							loading="lazy"
+							src={project.image}
+						/>
+						<div className="flex flex-1 flex-col gap-3 p-5">
+							<h3 className="font-bold text-lg">{project.name}</h3>
+							<p className="flex-1 text-muted-foreground text-sm leading-relaxed">
+								{project.description}
+							</p>
+							<ul className="flex flex-wrap gap-1.5">
+								{project.technos.map((tech) => (
+									<li
+										className="rounded-md bg-muted px-2 py-0.5 text-muted-foreground text-xs"
+										key={tech}
+									>
+										{tech}
+									</li>
+								))}
+							</ul>
+							{project.link && (
+								<Button asChild className="mt-1 self-start" size="sm">
+									<a href={project.link} rel="noopener noreferrer" target="_blank">
+										{t.visit} <ExternalLinkIcon className="size-3.5 stroke-1" />
+									</a>
+								</Button>
+							)}
+						</div>
+					</MotionDiv>
+				))}
 			</div>
-		</div>
+		</Section>
 	);
 };

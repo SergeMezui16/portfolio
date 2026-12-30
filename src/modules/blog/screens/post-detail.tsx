@@ -25,11 +25,11 @@ export const PostDetailScreen = () => {
 				<article>
 					<PostJsonLd locale={locale} post={post} />
 					<MotionDiv className="mb-10">
-						<LocalizedLink to="/blog">
-							<Button className="mb-6" size="sm" variant="ghost">
-								<ArrowLeftIcon className="mr-2 h-4 w-4" /> {content.back}
-							</Button>
-						</LocalizedLink>
+						<Button asChild className="mb-6 -ml-3" size="sm" variant="ghost">
+							<LocalizedLink to="/blog">
+								<ArrowLeftIcon className="size-4" /> {content.back}
+							</LocalizedLink>
+						</Button>
 
 						<PostTags tags={post.tags} />
 

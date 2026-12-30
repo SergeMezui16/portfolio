@@ -36,7 +36,7 @@ export const NotFoundScreen = () => {
 /**
  * The same thing, with the frame around it. The layout route renders
  * `NotFoundScreen` because the frame is already there; this is for an address
- * that never reached the layout at all — an unknown first segment, which the
+ * that never reached the layout at all: an unknown first segment, which the
  * optional locale parameter would otherwise swallow.
  */
 export const NotFoundPage = () => {

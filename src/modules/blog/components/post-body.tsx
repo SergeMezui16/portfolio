@@ -1,6 +1,6 @@
 /**
  * The article itself. The HTML was produced and sanitised at build time by
- * `vite/markdown.ts`, from files that live in this repository — nothing a
+ * `vite/markdown.ts`, from files that live in this repository. Nothing a
  * visitor can write reaches this element.
  */
 export const PostBody = ({ html }: { html: string }) => (

@@ -30,32 +30,41 @@ function Layout() {
 
 	return (
 		<>
-			<div className="relative min-h-screen bg-background">
-				<GridPattern
-					className={cn(
-						"pointer-events-none absolute inset-0 top-20 z-10 h-screen",
-						"[mask-image:radial-gradient(700px_circle_at_center,white,transparent)]",
-						"skew-y-12 opacity-70",
-					)}
-					height={40}
-					squares={[
-						[4, 4],
-						[5, 1],
-						[8, 2],
-						[5, 3],
-						[5, 5],
-					]}
-					width={40}
-					x={-1}
-					y={-1}
-				/>
-				<div className="relative z-10 mx-auto overflow-hidden">
-					<Header />
-					<main>
-						<Outlet />
-					</main>
-					<Footer />
-				</div>
+			{/*
+			 * The grid is pinned to the viewport, not to the document. Scrolled
+			 * with the page it ran out after one screen and left the rest bare,
+			 * and the skew made it read as a stray shape rather than as the
+			 * paper the site is printed on. Fixed and square, it stays put
+			 * behind the content the whole way down.
+			 */}
+			<GridPattern
+				className={cn(
+					"fixed inset-0 z-0 h-dvh w-screen",
+					"[mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_78%)]",
+				)}
+				height={40}
+				squares={[
+					[4, 4],
+					[5, 1],
+					[8, 2],
+					[5, 3],
+					[5, 5],
+				]}
+				width={40}
+				x={-1}
+				y={-1}
+			/>
+			{/*
+			 * `overflow-x-clip` rather than `overflow-hidden`: the latter makes
+			 * this element a scroll container, and the article's sticky table
+			 * of contents then sticks to something that never scrolls.
+			 */}
+			<div className="relative z-10 mx-auto min-h-dvh overflow-x-clip">
+				<Header />
+				<main>
+					<Outlet />
+				</main>
+				<Footer />
 			</div>
 			<SocialBar />
 		</>

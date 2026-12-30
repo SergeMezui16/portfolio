@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { useIntlayer } from "react-intlayer";
 import { MotionDiv } from "#/components/motion";
-import { Point } from "#/components/point";
+import { Section, SectionHeading } from "./section";
 
 export const ServicesSection = () => {
 	const t = useIntlayer("service");
@@ -54,35 +54,27 @@ export const ServicesSection = () => {
 	];
 
 	return (
-		<div className="min-h-screen flex items-center py-4" id="service">
-			<div className="container">
-				<MotionDiv className="my-10 text-center tablet:text-start">
-					<h1 className="text-6xl font-bold break-all">
-						{t.title}
-						<Point />
-					</h1>
-					<p className="my-1 italic text-primary">{t.question}</p>
-					<div className="py-4">{t.description}</div>
-				</MotionDiv>
-				<div>
-					<div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-20 tablet:mb-0">
-						{data.map(({ title, content, id, icon: Icon }) => (
-							<MotionDiv
-								key={id}
-								className="max-w-md flex gap-2 backdrop-blur-lg mt-4 border transition-all duration-400 bg-card p-4 rounded-md cursor-pointer hover:border-primary hover:border-dashed hover:shadow-lg"
-							>
-								<div className="m-2">
-									<Icon className="w-8 h-8 stroke-1 text-primary" />
-								</div>
-								<div className="flex flex-col gap-3">
-									<h1 className="text-xl font-bold">{title}</h1>
-									<p className="text-secondary-foreground">{content}</p>
-								</div>
-							</MotionDiv>
-						))}
-					</div>
-				</div>
+		<Section id="service">
+			<SectionHeading description={t.description} question={t.question} title={t.title} />
+			<div className="grid grid-cols-1 gap-6 tablet:grid-cols-2 desktop:grid-cols-3">
+				{data.map(({ title, content, id, icon: Icon }) => (
+					/*
+					 * These cards are not links, so they carry no pointer cursor
+					 * and no hover that promises one. The border lifting to the
+					 * brand colour is enough to say the grid is alive.
+					 */
+					<MotionDiv
+						className="flex gap-4 rounded-lg border bg-card p-5 shadow-xs transition-[border-color,box-shadow] duration-200 ease-out hover:border-primary/60 hover:shadow-md"
+						key={id}
+					>
+						<Icon className="mt-1 size-8 shrink-0 stroke-1 text-primary" />
+						<div className="flex flex-col gap-2">
+							<h3 className="font-bold text-lg">{title}</h3>
+							<p className="text-muted-foreground text-sm leading-relaxed">{content}</p>
+						</div>
+					</MotionDiv>
+				))}
 			</div>
-		</div>
+		</Section>
 	);
 };
