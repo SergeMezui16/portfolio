@@ -1,16 +1,18 @@
 ---
 title: What I Gave Up by Leaving Next.js
 date: 2026-11-18
-excerpt: Migrating this portfolio to TanStack Start was less about speed than about knowing what the framework was doing for me. Here is the honest ledger.
+excerpt: I rewrote this site on TanStack Start with nothing broken in the Next.js version. Here is what that cost, item by item.
 tags: [tanstack, react, architecture]
 locale: en
 ---
 
-The first version of this site was a Next.js App Router project on Vercel. It worked. Nothing was broken, nothing was slow, and no deadline was pushing me. I rewrote it on TanStack Start anyway, and the interesting part of that decision is not the part the benchmarks measure.
+The first version of this site was a Next.js App Router project on Vercel. It worked. Nothing was broken, nothing was slow, no deadline was pushing me. I rewrote it on TanStack Start anyway.
 
-## The thing I actually wanted
+## What I wanted
 
-Type-safe routing, end to end. In the Next.js version, every piece of information carried by the URL arrived as `string | null` and had to be re-validated by hand at the top of a component. The locale, the tag filter, the post slug — each one was a small act of faith.
+Type-safe routing, end to end.
+
+In the Next.js version every piece of information carried by the URL arrived as `string | null` and had to be re-validated by hand at the top of a component. The locale, the tag filter, the post slug. Three things to get wrong, and I got two of them wrong at least once.
 
 TanStack Router makes the route the source of truth:
 
@@ -24,27 +26,23 @@ export const Route = createFileRoute("/{-$locale}/blog/")({
 });
 ```
 
-`Route.useSearch()` now returns `{ tag?: string }` and nothing else. The validation lives next to the declaration of what the URL means, which is the only place it cannot drift away from.
+`Route.useSearch()` returns `{ tag?: string }` and nothing else. The validation sits next to the declaration of what the URL means, which is the one place it cannot drift away from.
 
-## What I gave up, in order of how much it hurt
+## What it cost
 
-### Image optimisation
+**Image optimisation.** `next/image` is good. Replacing it with `<img>` means I think about dimensions, `loading="lazy"` and format conversion myself. For a dozen screenshots that is one afternoon of work. On a content-heavy site it would be a real bill and I would weigh it differently.
 
-`next/image` is genuinely good, and replacing it with `<img>` means I now think about dimensions, `loading="lazy"` and format conversion myself. For a portfolio with a dozen screenshots this is an afternoon of work, once. For a content-heavy site it would be a real cost, and I would weigh it differently.
+**Deployment.** Next.js on Vercel is one `git push`. TanStack Start builds to a Nitro output, which can go anywhere, and "anywhere" is now a decision I have to make. That is the point of the move and it is not free. This repository still has no deployment target configured; Nitro falls back to a plain Node server.
 
-### The deployment story
+**Server Components.** I use none here and I do not miss them on a site whose content is eight markdown files. On an application with a real data layer the arithmetic changes.
 
-Next.js on Vercel is one `git push`. TanStack Start builds to a Nitro output, which can go anywhere — and "anywhere" is a decision you have to make rather than one that was made for you. That freedom is the point, but it is not free.
+## What I did not expect
 
-### Server Components
+How much of it had been magic.
 
-I use none here, and I do not miss them on a site whose content is four markdown files. On an application with a real data layer, the calculus changes.
+Fonts, for one. `next/font` was handling subsetting, preloading and the `font-display` policy. Writing the `@font-face` rules myself took twenty minutes, and I now know what the browser does with them.
 
-## What I got that I did not expect
-
-The honest surprise was how much the migration taught me about what had been magic before. Fonts, for instance: `next/font` was handling subsetting, preloading and the `font-display` policy. Writing those `@font-face` rules myself took twenty minutes and I now know exactly what the browser does with them.
-
-Same for the markdown pipeline. In the Next.js version the blog did not exist yet; when I built it here, I made the articles compile at build time, through a small Vite plugin:
+The markdown pipeline is the other. The blog did not exist in the Next.js version. Here the articles compile at build time, in a Vite plugin:
 
 ```ts
 export function markdown(options: { defaultLocale: string }): Plugin {
@@ -53,16 +51,16 @@ export function markdown(options: { defaultLocale: string }): Plugin {
 		enforce: "pre",
 		async transform(_code, id) {
 			if (!id.endsWith(".md")) return null;
-			// frontmatter, marked, shiki, sanitize — all at build time
+			// frontmatter, marked, shiki, sanitize, all at build time
 		},
 	};
 }
 ```
 
-Fifty lines, no markdown parser in the client bundle, and syntax highlighting that costs the reader nothing. I would not have written that if a framework had offered me an `mdx` flag.
+That file is 273 lines. No markdown parser ships to the browser, and the syntax highlighting costs the reader nothing. I would not have written it if a framework had offered me an `mdx` flag.
 
 ## Would I do it again
 
-For this site, yes. For a client project with a deadline, almost certainly not — Next.js on Vercel is still the shortest path from an idea to a URL, and the things I gave up are exactly the things that path gives you.
+For this site, yes.
 
-The rewrite was worth it because I wanted to understand the machinery, not because the machinery was in my way.
+For a client project with a deadline, no. Next.js on Vercel is still the shortest path from an idea to a URL, and what I gave up is exactly what that path hands you.

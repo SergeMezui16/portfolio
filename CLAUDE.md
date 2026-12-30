@@ -1,7 +1,7 @@
 # Portfolio — Serge Mezui
 
 Personal site and blog. One page for the portfolio itself, a blog beside it,
-two languages (EN/FR), no backend.
+three languages (EN/FR/ZH), no backend.
 
 **The repository root is the application.** It is a TanStack Start app; there
 is no `tanstack/` subfolder any more, and the Next.js version that is online
@@ -55,8 +55,8 @@ Imports use `#/` (declared in `package.json` `imports` and `tsconfig.json`
 
 | Path | What it is |
 |---|---|
-| `/` · `/fr` | the portfolio, all sections |
-| `/blog` · `/fr/blog` | the list, filtered by `?tag=` |
+| `/` · `/fr` · `/zh` | the portfolio, all sections |
+| `/blog` · `/fr/blog` · `/zh/blog` | the list, filtered by `?tag=` |
 | `/blog/$slug` | an article |
 | `/cv` | 307 to the PDF for that language |
 | `/rss.xml` · `/fr/rss.xml` | the feed, one per language |
@@ -67,11 +67,17 @@ The default language has **no prefix**: `/blog`, not `/en/blog`. Those URLs are
 already indexed. `src/kernel/i18n/locales.ts` is the single place that knows
 this, and a test fails if its locale list drifts from `intlayer.config.ts`.
 
+Adding a language touches seven places: `intlayer.config.ts`, `LOCALES`, every
+dictionary in `src/contents/`, a flag in `src/components/flags/` plus its row in
+`src/kernel/i18n/locale-flag.tsx`, the locale-keyed maps in
+`src/kernel/config/site.ts`, and the three tests that count locales. Mandarin
+has no resume PDF and no social card of its own; both fall back to English.
+
 ## Writing a post
 
-Create `content/blog/<slug>.en.md` and `content/blog/<slug>.fr.md` — same
-slug, one file per language. A reader gets their own language when it exists
-and the English one otherwise, with a notice on the page saying so.
+Create `content/blog/<slug>.en.md` and `content/blog/<slug>.fr.md`, same slug,
+one file per language. A reader gets their own language when it exists and the
+English one otherwise, with a notice on the page saying so.
 
 ```yaml
 ---
@@ -87,6 +93,36 @@ draft: false
 Markdown is compiled by `vite/markdown.ts` **at build time**: frontmatter with
 gray-matter, HTML with marked, highlighting with shiki (both themes at once,
 as CSS variables), then sanitize-html. No markdown parser reaches the browser.
+
+### How an article is written
+
+Address someone who works, not someone who studies. Say what happened, in what
+order, and what it cost. **No em dashes**, anywhere, including code comments.
+No "moreover", no "in conclusion", no lists of three for decoration, no closing
+aphorism. Sentences of uneven length, active voice, first person. Give real
+numbers (lines, minutes, file counts) rather than adjectives. What earns a
+paragraph is what is irreversible, what commits someone else, and what
+surprised you.
+
+## Interface conventions
+
+- **Colours come from tokens.** No `bg-blue-500`, no `#328f97`, no hand-written
+  `dark:` for a colour. If a screen needs one, a token is missing upstream.
+  Every token is held in both themes.
+- **Breakpoints are the project's own**: `tablet` 840, `laptop` 1024, `desktop`
+  1280. Do not mix in Tailwind's `sm:`/`md:`/`lg:`; the two families do not sort
+  together, and `laptop:grid-cols-3` loses to `md:grid-cols-2`.
+- **One `h1` per page.** Home-page sections use `Section` and `SectionHeading`
+  from `src/modules/home/components/section.tsx`, which render `h2`.
+- **A link that looks like a button is `<Button asChild>`**, never a `<Button>`
+  wrapped in a link.
+- **Nothing lives in a hover-only state.** A phone has no hover, so content and
+  links that only appear on hover do not exist there.
+- `transition-all` is not written in a screen. Name the properties.
+- Motion rules live in `src/styles.css`: the easing tokens are replaced rather
+  than added, the press response targets `[data-slot='button']`, controls get a
+  40 px floor under a coarse pointer, and reduced motion keeps the fade while
+  dropping the travel. `src/components/motion.tsx` holds the scroll reveal.
 
 ## Commands
 
@@ -115,6 +151,7 @@ imports; nothing has touched it since and nothing should.
 ## Not done
 
 - `master` → `main` rename
-- Mandarin (zh)
+- A Mandarin resume PDF and a `zh-opengraph.png`
+- Mandarin translations of the articles (a Chinese reader gets the English)
 - Generated OG images per article
 - Pagination on the blog list (fine under ~20 posts)

@@ -1,18 +1,18 @@
 ---
 title: Translations That the Compiler Checks
 date: 2026-10-02
-excerpt: A missing translation key should be a build error, not a string that shows up in production. How intlayer and an optional route segment gave this site two languages without a single runtime surprise.
+excerpt: A renamed translation key should break the build, not show up as literal text on a page nobody has opened in a month. How intlayer and an optional route segment gave this site its languages.
 tags: [i18n, react, typescript]
 locale: en
 ---
 
-Every i18n library I had used before shared the same failure mode: you rename a key, the type checker says nothing, and three weeks later a visitor sees `nav.contct` rendered as literal text on a page you have not opened since.
+Every i18n library I had used before shared one failure mode. You rename a key, the type checker says nothing, and three weeks later a visitor reads `nav.contct` on a page you have not opened since.
 
 That is the problem I wanted solved before anything else on this site.
 
-## Dictionaries as source files
+## Dictionaries are source files
 
-With intlayer, a dictionary is a TypeScript module that satisfies a type. There is no JSON, no key path written as a string, no code generation step you can forget to run:
+With intlayer a dictionary is a TypeScript module that satisfies a type. No JSON, no key path written as a string, no code generation step to forget:
 
 ```ts
 import { type Dictionary, t } from "intlayer";
@@ -22,8 +22,8 @@ const blogContent = {
 	content: {
 		title: t({ en: "Blog", fr: "Blog" }),
 		readingTime: t({
-			en: "{{minutes}} min read",
-			fr: "{{minutes}} min de lecture",
+			en: "min read",
+			fr: "min de lecture",
 		}),
 	},
 } satisfies Dictionary;
@@ -31,24 +31,26 @@ const blogContent = {
 export default blogContent;
 ```
 
-A component reads it through a hook, and the shape of what comes back is inferred from the file above:
+A component reads it through a hook, and the shape that comes back is inferred from the file above:
 
 ```tsx
 const content = useIntlayer("blog");
 // content.title is an IntlayerNode, not `any`, not `string | undefined`
 ```
 
-Rename `readingTime` and every call site turns red. That is the whole feature, and it is the one that matters.
+Rename `readingTime` and every call site turns red.
 
 ### The part that takes getting used to
 
-`useIntlayer` returns `IntlayerNode`, not `string`. It renders fine inside JSX, but passing it to something expecting a string — a `title` attribute, an `aria-label` — needs an explicit conversion. I spent an hour confused about this before accepting that it is the price of the node carrying its own editing metadata.
+`useIntlayer` returns `IntlayerNode`, not `string`. It renders fine inside JSX. Passing it to something that expects a string, a `title` attribute or an `aria-label`, needs an explicit `.value`. I spent an hour not understanding why before accepting that this is what it costs for the node to carry its own editing metadata.
 
-## One route tree, two languages
+Watch for it when you build an array of plain data out of dictionary entries. That is where it bites, and the error message points at the array, not at the hook.
 
-The second half of the problem is the URL. I wanted `/blog` for English and `/fr/blog` for French — not `/en/blog`, because the English URLs were already indexed and breaking them for symmetry would be vanity.
+## One route tree, several languages
 
-TanStack Router's optional path segment does exactly that:
+The second half of the problem is the URL. I wanted `/blog` for English and `/fr/blog` for French, not `/en/blog`: the English URLs were already indexed, and breaking them to make the set look symmetrical buys nothing.
+
+TanStack Router's optional path segment does that:
 
 ```
 src/routes/
@@ -60,7 +62,7 @@ src/routes/
         └── $slug.tsx      /blog/x  and /fr/blog/x
 ```
 
-The `{-$locale}` segment is present or absent, and the param is `string | undefined` in both cases. One function turns that into something the rest of the app can rely on:
+The `{-$locale}` segment is present or absent, and the param is `string | undefined` either way. One function turns that into something the rest of the application can rely on:
 
 ```ts
 export function resolveLocale(param: string | undefined): Locale {
@@ -68,11 +70,19 @@ export function resolveLocale(param: string | undefined): Locale {
 }
 ```
 
-Six lines, five tests, and no route handler anywhere in the codebase has to think about it again.
+Three lines, and no route handler has to think about it again.
+
+One trap comes with the optional segment. If nothing checks the value, `/anything` matches it and the home page is served under an endless supply of URLs. The layout route throws a 404 before the loader runs:
+
+```ts
+beforeLoad: ({ params }) => {
+	if (params.locale !== undefined && !isLocale(params.locale)) throw notFound();
+},
+```
 
 ## What I would tell myself at the start
 
-Keep the locale list in exactly one place and write a test that fails when it drifts. Mine lives as a plain array next to `resolveLocale`, deliberately free of any intlayer import so it can run in a sitemap handler and in a unit test without dragging the i18n runtime along:
+Keep the locale list in one place and write a test that fails when it drifts. Mine is a plain array next to `resolveLocale`, with no intlayer import, so it runs in the sitemap handler and in a unit test without dragging the i18n runtime along:
 
 ```ts
 it("says what intlayer.config.ts says", () => {
@@ -80,4 +90,4 @@ it("says what intlayer.config.ts says", () => {
 });
 ```
 
-It is a silly little test. It is also the one that will catch the day I add Mandarin to the config and forget the other six places.
+Four lines. It is the one that will fail the day I add a language to the config and forget the six other places that have to follow.
