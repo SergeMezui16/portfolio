@@ -21,7 +21,11 @@ export const AUTHOR = {
 	twitterHandle: "@serge_mezui",
 } as const;
 
-/** The resume, one PDF per language, served from `public/resume/`. */
+/**
+ * The resume, one PDF per language, served from `public/resume/`. Mandarin has
+ * no PDF of its own yet, so a Chinese reader gets the English one rather than a
+ * dead link; add the file here the day it exists.
+ */
 const RESUME_FILES: Record<string, string> = {
 	en: "serge-mezui-fullstack-dev-resume-en.pdf",
 	fr: "serge-mezui-fullstack-dev-resume-fr.pdf",
@@ -31,7 +35,10 @@ export function resumeUrl(locale: string): string {
 	return `/resume/${RESUME_FILES[locale] ?? RESUME_FILES.en}`;
 }
 
-/** The social preview image, one per language, served from `public/`. */
+/**
+ * The social preview image, one per language, served from `public/`. As with
+ * the resume, Mandarin falls back to the English card until one is drawn.
+ */
 const SOCIAL_IMAGES: Record<string, string> = {
 	en: "/en-opengraph.png",
 	fr: "/fr-opengraph.png",
@@ -44,6 +51,7 @@ export function socialImageUrl(locale: string): string {
 export const GABON_WIKI: Record<string, string> = {
 	en: "https://en.wikipedia.org/wiki/Gabon",
 	fr: "https://fr.wikipedia.org/wiki/Gabon",
+	zh: "https://zh.wikipedia.org/wiki/加蓬",
 };
 
 export function gabonWikiUrl(locale: string): string {

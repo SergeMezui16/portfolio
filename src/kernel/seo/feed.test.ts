@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "../i18n/locales";
 import { escapeXml, renderFeed, renderSitemap } from "./feed";
 
 describe("escapeXml", () => {
@@ -19,7 +20,7 @@ describe("renderSitemap", () => {
 	]);
 
 	it("emits one url per language of each page", () => {
-		expect(xml.match(/<url>/g)).toHaveLength(3);
+		expect(xml.match(/<url>/g)).toHaveLength(LOCALES.length + 1);
 	});
 
 	it("leaves the default language unprefixed", () => {

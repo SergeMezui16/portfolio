@@ -20,10 +20,11 @@ describe("the locale list", () => {
 describe("isLocale", () => {
 	it("accepts a language the site speaks", () => {
 		expect(isLocale("fr")).toBe(true);
+		expect(isLocale("zh")).toBe(true);
 	});
 
 	it("rejects anything else", () => {
-		expect(isLocale("zh")).toBe(false);
+		expect(isLocale("de")).toBe(false);
 		expect(isLocale(undefined)).toBe(false);
 		expect(isLocale(42)).toBe(false);
 	});
@@ -52,6 +53,7 @@ describe("localePath", () => {
 
 	it("prefixes every other language", () => {
 		expect(localePath("fr", "/blog")).toBe("/fr/blog");
+		expect(localePath("zh", "/blog")).toBe("/zh/blog");
 		expect(localePath("fr", "/")).toBe("/fr");
 	});
 
@@ -70,6 +72,7 @@ describe("formatDate", () => {
 	it("writes the date in the reader's language", () => {
 		expect(formatDate("2026-03-09", "en")).toBe("March 9, 2026");
 		expect(formatDate("2026-03-09", "fr")).toBe("9 mars 2026");
+		expect(formatDate("2026-03-09", "zh")).toBe("2026年3月9日");
 	});
 
 	it("hands back what it was given when that is not a date", () => {

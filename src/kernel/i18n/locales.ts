@@ -7,7 +7,7 @@
  * ever drift apart.
  */
 
-export const LOCALES = ["en", "fr"] as const;
+export const LOCALES = ["en", "fr", "zh"] as const;
 
 export type Locale = (typeof LOCALES)[number];
 
@@ -19,8 +19,8 @@ export function isLocale(value: unknown): value is Locale {
 
 /**
  * The locale a route is being rendered in. The `{-$locale}` segment is absent
- * on the default language — `/blog` and `/en/blog` are the same page — so an
- * undefined param is not an error.
+ * on the default language, where `/blog` and `/en/blog` are the same page, so
+ * an undefined param is not an error.
  */
 export function resolveLocale(param: string | undefined): Locale {
 	return isLocale(param) ? param : DEFAULT_LOCALE;

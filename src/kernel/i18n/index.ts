@@ -1,8 +1,9 @@
 /**
- * Everything the application needs to be in two languages: the vocabulary
+ * Everything the application needs to be in several languages: the vocabulary
  * (`locales`), the two navigation primitives that keep the current language
  * when moving around, and the control that changes it.
  */
+export { LocaleFlag } from "./locale-flag";
 export { LocaleSelect } from "./locale-select";
 export type { Locale } from "./locales";
 export {

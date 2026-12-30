@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { LOCALES } from "../i18n/locales";
 import { articleJsonLd, pageMeta } from "./meta";
 
 const base = {
@@ -26,10 +27,11 @@ describe("pageMeta", () => {
 
 	it("points every language at every other one, x-default included", () => {
 		const alternates = pageMeta(base).links.filter((link) => link.rel === "alternate");
-		expect(alternates.map((link) => link.hrefLang)).toEqual(["en", "fr", "x-default"]);
+		expect(alternates.map((link) => link.hrefLang)).toEqual([...LOCALES, "x-default"]);
 		expect(alternates.map((link) => link.href)).toEqual([
 			"https://sergemezui.dev/blog",
 			"https://sergemezui.dev/fr/blog",
+			"https://sergemezui.dev/zh/blog",
 			"https://sergemezui.dev/blog",
 		]);
 	});
