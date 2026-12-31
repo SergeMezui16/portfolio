@@ -1,0 +1,15 @@
+# Runs the production image on this machine, without Dokploy.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+#
+# It publishes the port and drops the Traefik network, which is the only
+# difference between a laptop and the server.
+
+services:
+  portfolio:
+    ports:
+      - "3000:3000"
+    networks: !reset []
+
+networks:
+  dokploy-network: !reset null

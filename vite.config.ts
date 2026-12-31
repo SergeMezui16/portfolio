@@ -31,11 +31,6 @@ export default defineConfig({
 	},
 	ssr: {
 		// CommonJS-only packages the SSR pass has to bundle rather than import.
-		noExternal: [
-			"embla-carousel-react",
-			"embla-carousel-autoplay",
-			"embla-carousel",
-			"usehooks-ts",
-		],
+		noExternal: ["usehooks-ts"],
 	},
 });

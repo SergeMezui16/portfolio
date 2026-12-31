@@ -1,0 +1,45 @@
+# Dokploy deploys this file as a Compose application.
+#
+# Point Dokploy at this repository, pick Compose, and add the domain in its
+# Domains tab: it writes the Traefik labels itself, routing to `portfolio` on
+# port 3000. That is why no port is published here. A published port would put
+# the server on the host directly, next to Traefik rather than behind it, and
+# the certificate would never be issued.
+#
+# Locally the same file works with an override:
+#
+#   docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+
+services:
+  portfolio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sergemezui-portfolio:latest
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      HOST: 0.0.0.0
+    expose:
+      - "3000"
+    networks:
+      - dokploy-network
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--spider", "--tries=1", "http://127.0.0.1:3000/"]
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+# Traefik lives on this network and Dokploy creates it when it installs. It is
+# declared external so Compose attaches to that one instead of making a second
+# network Traefik cannot see.
+networks:
+  dokploy-network:
+    external: true

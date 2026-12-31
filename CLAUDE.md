@@ -157,6 +157,31 @@ pnpm test
 pnpm build
 ```
 
+## Deployment
+
+The site ships as a container. `vite build` writes a self-contained
+`.output/` (its own `node_modules` bundled in), so the image is a Node
+runtime and that directory: 278 MB, running as the unprivileged `node` user,
+writing nothing.
+
+```bash
+docker build -t portfolio .
+docker compose -f docker-compose.yml -f docker-compose.local.yml up --build
+```
+
+`docker-compose.yml` is what Dokploy deploys. It publishes no port on
+purpose: Dokploy's Domains tab writes the Traefik labels and routes to the
+`portfolio` service on 3000, and a published port would sit on the host next
+to Traefik instead of behind it, so no certificate would ever be issued. The
+`dokploy-network` is declared external because Traefik already lives on it.
+`docker-compose.local.yml` is the laptop override, which publishes the port
+and resets the network.
+
+No build-time environment variable is needed. Both entries in `src/env.ts`
+are optional, and `SITE_URL` is a constant in `src/kernel/config/site.ts`.
+A cold clone builds: the intlayer and markdown plugins generate `.intlayer/`
+and compile `content/blog/` during `vite build`, so neither is committed.
+
 ## The resume
 
 The three PDFs in `public/resume/` are generated, not uploaded. The text is
@@ -181,7 +206,6 @@ imports; nothing has touched it since and nothing should.
 - `SITE_URL` in `src/kernel/config/site.ts` is `sergemezui.dev`, while `.env`
   still carries `sergemezui.com`. The metadata, the sitemap and the feed all
   read the former.
-- No deployment target is configured; Nitro falls back to `node-server`.
 
 ## Not done
 
