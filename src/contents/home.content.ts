@@ -19,6 +19,13 @@ const homeContent = {
 				fr: "Voir la photo en grand",
 				zh: "查看大图",
 			}),
+			taken: t({
+				en: "7 October 2026, 17:27",
+				fr: "7 octobre 2026, 17h27",
+				zh: "2026 年 10 月 7 日 17:27",
+			}),
+			place: t({ en: "Bikele Château", fr: "Bikele Château", zh: "Bikele Château" }),
+			device: t({ en: "Galaxy S25+", fr: "Galaxy S25+", zh: "Galaxy S25+" }),
 		},
 	},
 } satisfies Dictionary;

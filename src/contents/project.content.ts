@@ -13,6 +13,7 @@ const projectContent = {
 		visit: t({ en: "Visit", fr: "Visiter", zh: "访问" }),
 		source: t({ en: "Source", fr: "Code source", zh: "源码" }),
 		more: t({ en: "Read more", fr: "En savoir plus", zh: "了解更多" }),
+		article: t({ en: "Read the article", fr: "Lire l'article", zh: "阅读文章" }),
 		close: t({ en: "Close", fr: "Fermer", zh: "关闭" }),
 		rest: t({
 			en: "Others are under contract and I cannot show them here.",

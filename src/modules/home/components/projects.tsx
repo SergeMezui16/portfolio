@@ -1,4 +1,4 @@
-import { ExternalLinkIcon } from "lucide-react";
+import { BookOpenIcon, ExternalLinkIcon } from "lucide-react";
 import { useIntlayer } from "react-intlayer";
 import { MotionDiv } from "#/components/motion";
 import { GitHubIcon } from "#/components/social";
@@ -11,6 +11,7 @@ import {
 	DialogTitle,
 	DialogTrigger,
 } from "#/components/ui/dialog";
+import { LocalizedLink } from "#/kernel/i18n";
 import { cn } from "#/lib/utils";
 import { Section, SectionHeading } from "./section";
 
@@ -26,6 +27,8 @@ interface Project {
 	github?: string;
 	link?: string;
 	image?: string;
+	/** The slug of the article about it, where one is written. */
+	article?: string;
 }
 
 /**
@@ -61,6 +64,7 @@ export const ProjectsSection = () => {
 	const data: Project[] = [
 		{
 			key: "akomaserver",
+			article: "bounded-contexts-in-symfony",
 			name: p.akomaserver.name.value,
 			summary: p.akomaserver.summary.value,
 			description: p.akomaserver.description.value,
@@ -70,6 +74,7 @@ export const ProjectsSection = () => {
 		},
 		{
 			key: "blog",
+			article: "why-tanstack-start",
 			name: p.blog.name.value,
 			summary: p.blog.summary.value,
 			description: p.blog.description.value,
@@ -80,6 +85,7 @@ export const ProjectsSection = () => {
 		},
 		{
 			key: "spotystats",
+			article: "a-server-that-only-holds-a-secret",
 			name: p.spotystats.name.value,
 			summary: p.spotystats.summary.value,
 			description: p.spotystats.description.value,
@@ -89,6 +95,7 @@ export const ProjectsSection = () => {
 		},
 		{
 			key: "djambo",
+			article: "a-draw-that-rerolled-itself",
 			name: p.djambo.name.value,
 			summary: p.djambo.summary.value,
 			description: p.djambo.description.value,
@@ -99,6 +106,7 @@ export const ProjectsSection = () => {
 		},
 		{
 			key: "hapwn",
+			article: "a-spike-is-not-a-product",
 			name: p.hapwn.name.value,
 			summary: p.hapwn.summary.value,
 			description: p.hapwn.description.value,
@@ -108,6 +116,7 @@ export const ProjectsSection = () => {
 		},
 		{
 			key: "removebg",
+			article: "the-model-runs-in-the-tab",
 			name: p.removebg.name.value,
 			summary: p.removebg.summary.value,
 			description: p.removebg.description.value,
@@ -117,6 +126,7 @@ export const ProjectsSection = () => {
 		},
 		{
 			key: "transitup",
+			article: "mobile-money-answers-in-xml",
 			name: p.transitup.name.value,
 			summary: p.transitup.summary.value,
 			description: p.transitup.description.value,
@@ -127,6 +137,7 @@ export const ProjectsSection = () => {
 		},
 		{
 			key: "spacecoder",
+			article: "a-folder-i-got-right-by-accident",
 			name: p.spacecoder.name.value,
 			summary: p.spacecoder.summary.value,
 			description: p.spacecoder.description.value,
@@ -178,6 +189,16 @@ export const ProjectsSection = () => {
 						</ul>
 						<div className="mt-1 flex flex-wrap items-center gap-2">
 							<ProjectDialog project={project} />
+							{project.article && (
+								<Button asChild size="icon" title={t.article.value} variant="ghost">
+									<LocalizedLink params={{ slug: project.article }} to="/blog/$slug">
+										<BookOpenIcon className="size-4.5 stroke-1" />
+										<span className="sr-only">
+											{t.article} {project.name}
+										</span>
+									</LocalizedLink>
+								</Button>
+							)}
 							{project.github && (
 								<Button asChild size="icon" title={t.source.value} variant="ghost">
 									<a href={project.github} rel="noopener noreferrer" target="_blank">
@@ -251,6 +272,13 @@ const ProjectDialog = ({ project }: { project: Project }) => {
 					))}
 				</ul>
 				<div className="flex flex-wrap gap-2">
+					{project.article && (
+						<Button asChild size="sm" variant="outline">
+							<LocalizedLink params={{ slug: project.article }} to="/blog/$slug">
+								<BookOpenIcon className="size-4 stroke-1" /> {t.article}
+							</LocalizedLink>
+						</Button>
+					)}
 					{project.github && (
 						<Button asChild size="sm" variant="outline">
 							<a href={project.github} rel="noopener noreferrer" target="_blank">

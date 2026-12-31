@@ -1,10 +1,10 @@
-import { MaximizeIcon } from "lucide-react";
 import { useIntlayer } from "react-intlayer";
 import photo from "#/assets/img/photo-2026.webp";
 import photoFull from "#/assets/img/photo-2026-full.webp";
 import {
 	Dialog,
 	DialogContent,
+	DialogDescription,
 	DialogHeader,
 	DialogTitle,
 	DialogTrigger,
@@ -14,9 +14,6 @@ import {
  * The portrait, and the full frame behind a click. The page gets the cropped
  * 800 px version; the uncropped 1280 px one is only requested once the dialog
  * opens, because Radix mounts the content lazily.
- *
- * The badge is drawn at every width rather than on hover. A phone has no
- * hover, and a picture that does not say it opens is a picture nobody taps.
  */
 export const Portrait = ({ name }: { name: string }) => {
 	const t = useIntlayer("home");
@@ -26,7 +23,7 @@ export const Portrait = ({ name }: { name: string }) => {
 			<DialogTrigger asChild>
 				<button
 					aria-label={t.photo.open.value}
-					className="group relative cursor-pointer rounded-full"
+					className="group cursor-pointer rounded-full"
 					type="button"
 				>
 					<img
@@ -36,9 +33,6 @@ export const Portrait = ({ name }: { name: string }) => {
 						src={photo}
 						width={800}
 					/>
-					<span className="absolute right-1 bottom-1 flex size-9 items-center justify-center rounded-full bg-card text-card-foreground shadow-md ring-1 ring-border tablet:right-3 tablet:bottom-3">
-						<MaximizeIcon className="size-4 stroke-1" />
-					</span>
 				</button>
 			</DialogTrigger>
 			{/*
@@ -52,12 +46,16 @@ export const Portrait = ({ name }: { name: string }) => {
 			 * Tailwind's own breakpoints into a screen, which this project
 			 * does not do.
 			 *
-			 * The picture is square, so the padding and the header are the
-			 * only difference between its width and the height it needs.
+			 * The picture is square, so the padding, the header and the line
+			 * of metadata are the whole difference between its width and the
+			 * height the dialog needs.
 			 */}
-			<DialogContent className="w-[min(92vw,calc(86dvh-5rem))] max-w-[92vw]! gap-3 p-3 tablet:p-4">
-				<DialogHeader>
+			<DialogContent className="w-[min(92vw,calc(86dvh-7rem))] max-w-[92vw]! gap-3 p-3 tablet:p-4">
+				<DialogHeader className="gap-1">
 					<DialogTitle className="text-base">{name}</DialogTitle>
+					<DialogDescription className="text-left text-xs">
+						{t.photo.taken} · {t.photo.place} · {t.photo.device}
+					</DialogDescription>
 				</DialogHeader>
 				<img alt={name} className="w-full rounded-md" height={1280} src={photoFull} width={1280} />
 			</DialogContent>
