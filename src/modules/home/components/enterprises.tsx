@@ -1,37 +1,42 @@
-import autoplay from "embla-carousel-autoplay";
-import { useRef } from "react";
 import { useIntlayer } from "react-intlayer";
-import { Carousel, CarouselContent, CarouselItem } from "#/components/ui/carousel";
+import { MotionDiv } from "#/components/motion";
 import { Section, SectionHeading } from "./section";
 
 const data = [
-	{ name: "It-Grafik", image: "/images/it-grafik-logo.png" },
+	{ name: "Alphoncine Water", image: "/images/alphoncine-logo.png" },
 	{ name: "Transit'Up", image: "/images/transit-up-logo.png" },
-	{ name: "Alphocine Water", image: "/images/alphoncine-logo.png" },
+	{ name: "It-Grafik", image: "/images/it-grafik-logo.png" },
 ] satisfies { name: string; image: string }[];
 
+/**
+ * Three logos, shown at once. They were in an autoplaying carousel, which
+ * hid two thirds of the answer to "who have you worked with" behind a wait
+ * and made the shortest section of the page the slowest one to read.
+ */
 export const EnterprisesSection = () => {
-	const plugin = useRef(autoplay({ delay: 2000, stopOnInteraction: false }));
 	const t = useIntlayer("enterprise");
 
 	return (
 		<Section id="enterprise">
 			<SectionHeading question={t.question} title={t.title} />
-			<Carousel
-				className="mx-auto w-fit"
-				onMouseEnter={plugin.current.stop}
-				onMouseLeave={plugin.current.reset}
-				plugins={[plugin.current]}
-			>
-				<CarouselContent>
+			<MotionDiv>
+				<ul className="grid grid-cols-1 gap-6 tablet:grid-cols-3">
 					{data.map((e) => (
-						<CarouselItem className="flex flex-col items-center justify-center gap-4" key={e.name}>
-							<img alt={e.name} className="w-50 rounded-lg" src={e.image} title={e.name} />
-							<p className="font-bold text-muted-foreground italic">{e.name}</p>
-						</CarouselItem>
+						<li
+							className="flex flex-col items-center gap-4 rounded-lg border bg-card p-6"
+							key={e.name}
+						>
+							<img
+								alt={e.name}
+								className="h-24 w-auto max-w-full object-contain"
+								loading="lazy"
+								src={e.image}
+							/>
+							<p className="text-center font-bold text-muted-foreground">{e.name}</p>
+						</li>
 					))}
-				</CarouselContent>
-			</Carousel>
+				</ul>
+			</MotionDiv>
 		</Section>
 	);
 };

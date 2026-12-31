@@ -2,6 +2,7 @@ import { useIntlayer } from "react-intlayer";
 import { LocalizedLink } from "#/kernel/i18n";
 import { cn } from "#/lib/utils";
 import type { TagCount } from "../model";
+import { useTagLabel } from "./use-tag-label";
 
 const PILL =
 	"rounded-full border px-3 py-1 font-mono text-xs transition-colors hover:border-primary";
@@ -12,6 +13,7 @@ const PILL =
  */
 export const TagFilter = ({ tags, active }: { tags: readonly TagCount[]; active?: string }) => {
 	const content = useIntlayer("blog");
+	const label = useTagLabel();
 
 	if (tags.length === 0) return null;
 
@@ -34,7 +36,7 @@ export const TagFilter = ({ tags, active }: { tags: readonly TagCount[]; active?
 					search={{ tag }}
 					to="/blog"
 				>
-					{tag}
+					{label(tag)}
 					<span className="ml-1.5 text-muted-foreground">{count}</span>
 				</LocalizedLink>
 			))}

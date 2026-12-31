@@ -33,8 +33,8 @@ src/
 │   ├── shell/      header, navbar, menu, footer, social bar, 404
 │   └── theme/      theme provider and the light/dark control
 ├── components/     shared presentational pieces
-│   ├── ui/         vendored shadcn — excluded from Biome, keep it that way
-│   ├── flags/ icons/ social/   traced SVG
+│   ├── ui/         vendored shadcn, excluded from Biome, keep it that way
+│   ├── flags/ icons/ social/   traced SVG, glyphs only
 │   └── motion.tsx  MotionDiv / MotionSpan, the scroll reveal
 ├── modules/        one folder per area of the site
 │   ├── home/       the six portfolio sections
@@ -123,7 +123,17 @@ surprised you.
 - **A link that looks like a button is `<Button asChild>`**, never a `<Button>`
   wrapped in a link.
 - **Nothing lives in a hover-only state.** A phone has no hover, so content and
-  links that only appear on hover do not exist there.
+  links that only appear on hover do not exist there. Where hover is the way
+  in on a desktop, decide per event from `pointerType`, or from
+  `(hover: hover)` at the moment of the click. Never from a measured width:
+  that is wrong on a touchscreen laptop and it changes after hydration.
+- **`backdrop-filter` makes an element the containing block for every `fixed`
+  descendant.** The header's blur is a layer inside it for that reason; put it
+  back on the `<header>` and the open mobile menu covers the header strip
+  instead of the screen.
+- **The shell lives inside `relative z-10`** (`routes/{-$locale}/route.tsx`).
+  A z-index inside it cannot rise above a sibling of that wrapper, which is
+  where the social dock sits.
 - `transition-all` is not written in a screen. Name the properties.
 - Motion rules live in `src/styles.css`: the easing tokens are replaced rather
   than added, the press response targets `[data-slot='button']`, controls get a
@@ -158,5 +168,7 @@ imports; nothing has touched it since and nothing should.
 
 - `master` → `main` rename
 - A Mandarin resume PDF and a `zh-opengraph.png`
+- The Mandarin has not been read by a native speaker, articles and interface
+  both
 - Generated OG images per article
 - Pagination on the blog list (fine under ~20 posts)

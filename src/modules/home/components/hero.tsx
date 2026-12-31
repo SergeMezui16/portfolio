@@ -1,5 +1,5 @@
 import { useIntlayer } from "react-intlayer";
-import photoOriginal from "#/assets/img/photo-original.png";
+import photo from "#/assets/img/photo-2026.webp";
 import { MotionDiv } from "#/components/motion";
 import { Button } from "#/components/ui/button";
 import { LocalizedLink } from "#/kernel/i18n";
@@ -14,9 +14,9 @@ export const HeroSection = () => {
 					<img
 						alt="Serge Mezui"
 						className="size-31 rounded-full object-cover shadow-lg shadow-primary/40 transition-transform duration-300 ease-out hover:scale-105 tablet:size-62 desktop:size-80"
-						height={1080}
-						src={photoOriginal}
-						width={1080}
+						height={800}
+						src={photo}
+						width={800}
 					/>
 				</MotionDiv>
 				<MotionDiv className="flex w-full flex-col gap-6 text-center tablet:gap-4 tablet:text-end">

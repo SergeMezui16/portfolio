@@ -11,73 +11,45 @@ const serviceContent = {
 			zh: "你能帮我做什么？",
 		}),
 		description: t({
-			en: "I'm a young student with a passion for computer science, more specifically web development. I develop solutions that solve problems for people all over the world and simplify their everyday life experience through the internet. I like movies, video games and running.",
-			fr: "Je suis un jeune étudiant passionné par l'informatique et plus particulièrement par le développement web. Je développe des solutions qui permettent de résoudre des problèmes pour les gens du monde entier et de simplifier leur vie quotidienne grâce à l'internet. J'aime les films, les jeux vidéo et la course à pied.",
-			zh: "我是一名热爱计算机的学生，尤其专注于网页开发。我做的是能真正解决问题的方案，让世界各地的人在网上把日常事情办得更顺一点。平时我看电影、打游戏、跑步。",
+			en: "Three ways to work with me. Most engagements start with the first and end up involving the other two.",
+			fr: "Trois façons de travailler avec moi. La plupart des missions commencent par la première et finissent par toucher aux deux autres.",
+			zh: "和我合作有三种方式。多数项目从第一种开始，做着做着就会用上另外两种。",
 		}),
 		services: {
-			design: {
+			build: {
 				title: t({
-					en: "Personalized website design",
-					fr: "Conception d'un site web personnalisé",
-					zh: "定制网站设计",
+					en: "I build the application",
+					fr: "Je construis l'application",
+					zh: "我来把应用做出来",
 				}),
 				description: t({
-					en: "Get your own customized sites like this one to make a name for yourself on the web market.",
-					fr: "Créez vos propres sites personnalisés comme celui-ci pour vous faire un nom sur le marché du web.",
-					zh: "做一个像这样的专属网站，让别人在网上记住你。",
+					en: "Web applications, APIs and the sites around them, from the data model to what is deployed. I take a project from the first conversation to something in production, and I stay to maintain it.",
+					fr: "Applications web, API et les sites autour, du modèle de données jusqu'à ce qui tourne en production. Je prends un projet de la première discussion à sa mise en ligne, et je reste pour le maintenir.",
+					zh: "网页应用、API，以及它们外面那层站点，从数据模型一直做到上线的那套东西。我能把一个项目从第一次谈话带到生产环境，然后留下来维护它。",
 				}),
 			},
-			website: {
+			lead: {
 				title: t({
-					en: "Web App Design",
-					fr: "Conception d'applications web",
-					zh: "网页应用开发",
+					en: "I lead the development team",
+					fr: "Je dirige l'équipe de développement",
+					zh: "我来带开发团队",
 				}),
 				description: t({
-					en: "Let us create web applications to make everyday tasks easier.",
-					fr: "Créons des applications web pour faciliter les tâches quotidiennes.",
-					zh: "把每天重复的事情交给一个网页应用去做。",
+					en: "Splitting the work, reviewing it, setting the conventions a team can hold to, and being the one who answers when a decision has to be made. I have done it on a production platform with several business areas and a decade of accumulated rules.",
+					fr: "Découper le travail, le relire, poser les conventions qu'une équipe peut tenir, et être celui qui répond quand il faut trancher. Je l'ai fait sur une plateforme en production avec plusieurs métiers et dix ans de règles accumulées.",
+					zh: "拆活、做评审、定下团队守得住的规范，以及在需要拍板的时候站出来回答。我在一个有多个业务线、积了十年规则的生产平台上做过这件事。",
 				}),
 			},
-			api: {
-				title: t({ en: "REST API design", fr: "Conception d'API REST", zh: "REST API 设计" }),
-				description: t({
-					en: "Have your APIs designed to enable you to centralize the business logic of your projects and manage your databases.",
-					fr: "Faites concevoir vos API pour vous permettre de centraliser la logique commerciale de vos projets et de gérer vos bases de données.",
-					zh: "把业务逻辑收拢到一套 API 里，数据库也一并管好。",
-				}),
-			},
-			site: {
-				title: t({ en: "Site design", fr: "Conception de maquettes", zh: "原型设计" }),
-				description: t({
-					en: "Visualize the final result of your web sites or applications through simple, interactive mock-ups.",
-					fr: "Visualisez le résultat final de vos sites web ou applications grâce à des maquettes simples et interactives.",
-					zh: "用一个能点的原型，先看清楚网站或应用做出来会是什么样。",
-				}),
-			},
-			showcase: {
+			advise: {
 				title: t({
-					en: "Creation of a showcase site",
-					fr: "Création de site vitrine",
-					zh: "企业展示站搭建",
+					en: "I advise on what to build",
+					fr: "Je conseille sur quoi construire",
+					zh: "我来帮你判断该建什么",
 				}),
 				description: t({
-					en: "Have a showcase site created to enable you to present your products, achievements, etc. to everyone.",
-					fr: "Faites créer un site vitrine qui vous permettra de présenter à tous vos produits, réalisations, etc.",
-					zh: "一个展示站，把你的产品和成果摆出来给所有人看。",
-				}),
-			},
-			team: {
-				title: t({
-					en: "Working in a project development team",
-					fr: "Travailler au sein d'une équipe de développement de projets",
-					zh: "加入你的开发团队",
-				}),
-				description: t({
-					en: "Invite me to a web development project.",
-					fr: "Invitez-moi à participer à un projet de développement web.",
-					zh: "有网页开发的项目，可以叫上我。",
+					en: "Choosing a stack, deciding what to split and what to leave alone, reading an existing codebase and saying where it will hurt. Useful before the work starts, and useful when it has already gone wrong.",
+					fr: "Choisir une stack, décider ce qu'on découpe et ce qu'on laisse tranquille, lire un code existant et dire où ça va faire mal. Utile avant de commencer, utile aussi quand c'est déjà parti de travers.",
+					zh: "选技术栈，决定哪里该拆、哪里别动，读一遍现有代码然后指出以后会在哪儿疼。开工前有用，已经做歪了的时候也有用。",
 				}),
 			},
 		},

@@ -10,7 +10,7 @@ const homeContent = {
 			fr: "Développeur Full Stack. Je suis un passionné du web qui développe des solutions pour vous faciliter la vie et améliorer votre expérience sur le web.",
 			zh: "全栈开发者。我热爱网页开发，做的是让你少花力气、用得更顺的东西。",
 		}),
-		nickName: t({ en: "the Freak.", fr: "the Freak.", zh: "the Freak." }),
+		nickName: t({ en: "the Freak.", fr: "the Freak.", zh: "技术怪咖。" }),
 		next: t({ en: "See more", fr: "Voir plus", zh: "了解更多" }),
 		cv: t({ en: "My Resume", fr: "Mon CV", zh: "我的简历" }),
 	},

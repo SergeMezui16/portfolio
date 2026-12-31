@@ -33,6 +33,23 @@ const blogContent = {
 			zh: "这篇文章还没有中文版，你看到的是英文原文。",
 		}),
 		feed: t({ en: "RSS feed", fr: "Flux RSS", zh: "RSS 订阅" }),
+		/*
+		 * What a tag is called on screen. The frontmatter keeps the slug, which
+		 * is what the URL carries; this is only the label. A tag with no entry
+		 * here falls back to its slug, so a new article never breaks the list.
+		 */
+		tags: {
+			architecture: t({ en: "Architecture", fr: "Architecture", zh: "架构" }),
+			caddy: t({ en: "Caddy", fr: "Caddy", zh: "Caddy" }),
+			devops: t({ en: "DevOps", fr: "DevOps", zh: "运维" }),
+			docker: t({ en: "Docker", fr: "Docker", zh: "Docker" }),
+			i18n: t({ en: "i18n", fr: "i18n", zh: "国际化" }),
+			php: t({ en: "PHP", fr: "PHP", zh: "PHP" }),
+			react: t({ en: "React", fr: "React", zh: "React" }),
+			symfony: t({ en: "Symfony", fr: "Symfony", zh: "Symfony" }),
+			tanstack: t({ en: "TanStack", fr: "TanStack", zh: "TanStack" }),
+			typescript: t({ en: "TypeScript", fr: "TypeScript", zh: "TypeScript" }),
+		},
 		meta: {
 			title: t({
 				en: "Blog · Serge Mezui",

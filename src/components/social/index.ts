@@ -6,3 +6,4 @@ export * from "./github";
 export * from "./gmail";
 export * from "./linkedin";
 export * from "./twitter-x";
+export * from "./wechat";

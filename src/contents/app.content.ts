@@ -47,6 +47,14 @@ const appContent = {
 				zh: "简历",
 			}),
 		},
+		social: {
+			label: t({
+				en: "Where to find me",
+				fr: "Où me trouver",
+				zh: "在哪找到我",
+			}),
+			copied: t({ en: "Copied", fr: "Copié", zh: "已复制" }),
+		},
 		footer: {
 			powered: t({
 				en: "Powered By",

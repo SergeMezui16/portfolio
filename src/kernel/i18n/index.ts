@@ -4,6 +4,7 @@
  * when moving around, and the control that changes it.
  */
 export { LocaleFlag } from "./locale-flag";
+export { localeName } from "./locale-name";
 export { LocaleSelect } from "./locale-select";
 export type { Locale } from "./locales";
 export {

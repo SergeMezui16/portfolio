@@ -45,8 +45,8 @@ export const ContactSection = () => {
 			<SectionHeading question={t.question} title={t.title} tone="primary" />
 			<div className="grid grid-cols-1 gap-8 tablet:grid-cols-2 desktop:grid-cols-4">
 				<Detail icon={PhoneIcon} label={t.phone}>
-					<a className="font-mono hover:underline" href="tel:+250791901792">
-						+250 791 901 792
+					<a className="font-mono hover:underline" href="tel:+24177834910">
+						+241 77 83 49 10
 					</a>
 				</Detail>
 				<Detail icon={MailIcon} label={t.email}>
@@ -55,7 +55,7 @@ export const ContactSection = () => {
 					</a>
 				</Detail>
 				<Detail icon={MapPinIcon} label={t.location}>
-					Kigali, Rwanda
+					Libreville, Gabon
 				</Detail>
 				<Detail icon={FlagIcon} label={t.country}>
 					<a

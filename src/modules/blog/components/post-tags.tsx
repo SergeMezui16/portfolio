@@ -1,10 +1,13 @@
 import { LocalizedLink } from "#/kernel/i18n";
+import { useTagLabel } from "./use-tag-label";
 
 /**
  * A post's tags. They link to the filtered list rather than being decoration:
  * a reader who liked one article on TanStack wants the other one.
  */
 export const PostTags = ({ tags }: { tags: readonly string[] }) => {
+	const label = useTagLabel();
+
 	if (tags.length === 0) return null;
 
 	return (
@@ -16,7 +19,7 @@ export const PostTags = ({ tags }: { tags: readonly string[] }) => {
 						search={{ tag }}
 						to="/blog"
 					>
-						{tag}
+						{label(tag)}
 					</LocalizedLink>
 				</li>
 			))}

@@ -14,6 +14,7 @@ const contactContent = {
 		email: t({ en: "Email", fr: "Adresse email", zh: "邮箱" }),
 		location: t({ en: "Location", fr: "Localisation", zh: "所在地" }),
 		country: t({ en: "Motherland", fr: "Origine", zh: "籍贯" }),
+		wechat: t({ en: "WeChat", fr: "WeChat", zh: "微信" }),
 		from: t({ en: "From Gabon", fr: "Gabon", zh: "加蓬" }),
 		resume: t({ en: "My Resume", fr: "Mon CV", zh: "我的简历" }),
 		open_resume: t({
