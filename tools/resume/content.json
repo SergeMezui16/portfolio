@@ -1,0 +1,267 @@
+{
+	"_comment": "The resume, one entry per language. `pnpm resume` renders each into public/resume/. Dates and employers are the author's own; edit here rather than in the PDFs.",
+	"en": {
+		"lang": "en",
+		"file": "serge-mezui-fullstack-dev-resume-en.pdf",
+		"title": "Computer scientist - Backend developer",
+		"sections": {
+			"profile": "PROFILE:",
+			"experience": "EXPERIENCE:",
+			"education": "EDUCATION:",
+			"details": "DETAILS:",
+			"skills": "SKILLS:",
+			"languages": "LANGUAGES:",
+			"focus": "FOCUS:"
+		},
+		"profile": "I'm a young developer with a passion for computer science, more specifically web development. I develop solutions that solve problems for people all over the world and simplify their everyday experience via the Internet.",
+		"experience": [
+			{
+				"role": "CTO - Shareholder",
+				"where": "ETS Marie Alphoncine, Libreville, Gabon",
+				"when": "from March 2026 until now",
+				"bullets": []
+			},
+			{
+				"role": "Technical Manager",
+				"where": "Transit'Up Inc., Libreville, Gabon (Remote working)",
+				"when": "from April 2023 until now",
+				"bullets": [
+					"Website design and maintenance <a href=\"https://transit-up.com\">https://transit-up.com</a>;",
+					"Management of developer team and commits."
+				]
+			},
+			{
+				"role": "Web Developer",
+				"where": "ETS Marie Alphoncine, Libreville, Gabon",
+				"when": "September 2022 - May 2023",
+				"bullets": [
+					"Design of the company's asset management application;",
+					"Development, testing and deployment of the web application;",
+					"Maintenance of the online application."
+				]
+			},
+			{
+				"role": "Delivery boy",
+				"where": "ETS Marie Alphoncine, Libreville, Gabon",
+				"when": "September 2020 - March 2021",
+				"bullets": ["Delivery of mineral water."]
+			}
+		],
+		"education": [
+			{
+				"degree": "Software Engineering Bachelor Degree",
+				"school": "Adventist University Of Central Africa (AUCA)",
+				"where": "Kigali, Rwanda",
+				"when": "from Jan. 2024 to Jan. 2026"
+			},
+			{
+				"degree": "Information Systems Management Higher National Diploma (HND)",
+				"school": "Institut Universitaire Catholique Sainte Thérèse de Yaoundé (INUCASTY)",
+				"where": "Yaoundé, Cameroun",
+				"when": "Sept. 2020 to July 2022"
+			},
+			{
+				"degree": "Baccalauréat série C (option Math/Physique/Chimie)",
+				"school": "Lycée Mgr. BESSIEUX",
+				"where": "Libreville, Gabon",
+				"when": "from Oct. 2017 to August 2020"
+			}
+		],
+		"details": [
+			{ "text": "Libreville, Gabon" },
+			{ "text": "Phone : +241 77 83 49 10" },
+			{ "text": "Whatsapp : +250 791 901 792" },
+			{ "text": "sergemezui.dev@gmail.com", "href": "mailto:sergemezui.dev@gmail.com" },
+			{ "text": "https://sergemezui.dev", "href": "https://sergemezui.dev" },
+			{
+				"text": "https://linkedin.com/in/serge-mezui-127b87276",
+				"href": "https://linkedin.com/in/serge-mezui-127b87276"
+			}
+		],
+		"skills": [
+			"API REST development: PHP, Node (TypeScript), Java",
+			"Database management: SQL",
+			"Frontend: React, Next JS, Vite JS",
+			"Web apps (SPA)",
+			"Linux, Git/GitHub, Docker"
+		],
+		"languages": ["French (Native)", "English"],
+		"focus": ["Video games", "Cinema", "Sport (running)", "Football", "Reading"]
+	},
+	"fr": {
+		"lang": "fr",
+		"file": "serge-mezui-fullstack-dev-resume-fr.pdf",
+		"title": "Informaticien - Développeur Backend",
+		"sections": {
+			"profile": "PROFIL:",
+			"experience": "EXPÉRIENCE:",
+			"education": "FORMATION:",
+			"details": "DÉTAILS:",
+			"skills": "COMPÉTENCES:",
+			"languages": "LANGUES:",
+			"focus": "CENTRES D'INTÉRÊT:"
+		},
+		"profile": "Je suis un jeune développeur passionné d'informatique, plus précisément de développement web. Je développe des solutions permettant de résoudre les problèmes de plusieurs personnes à travers le monde et de simplifier au mieux leur expérience de la vie de tous les jours par le biais d'internet.",
+		"experience": [
+			{
+				"role": "Directeur Technique - Actionnaire",
+				"where": "ETS Marie Alphoncine, Libreville, Gabon",
+				"when": "de mars 2026 à ce jour",
+				"bullets": []
+			},
+			{
+				"role": "Directeur Technique",
+				"where": "Transit'Up Inc., Libreville, Gabon (Télétravail)",
+				"when": "d'avril 2023 à ce jour",
+				"bullets": [
+					"Conception et maintenance du site web <a href=\"https://transit-up.com\">https://transit-up.com</a> ;",
+					"Gestion de l'équipe de développeurs et des commits."
+				]
+			},
+			{
+				"role": "Développeur Web",
+				"where": "ETS Marie Alphoncine, Libreville, Gabon",
+				"when": "septembre 2022 - mai 2023",
+				"bullets": [
+					"Conception de l'application de gestion des biens de l'entreprise ;",
+					"Développement, test et déploiement de l'application web ;",
+					"Maintenance de l'application en ligne."
+				]
+			},
+			{
+				"role": "Livreur",
+				"where": "ETS Marie Alphoncine, Libreville, Gabon",
+				"when": "septembre 2020 - mars 2021",
+				"bullets": ["Livraison d'eaux minérales."]
+			}
+		],
+		"education": [
+			{
+				"degree": "Bachelor en Génie Logiciel",
+				"school": "Adventist University Of Central Africa (AUCA)",
+				"where": "Kigali, Rwanda",
+				"when": "de janvier 2024 à janvier 2026"
+			},
+			{
+				"degree": "Brevet de Technicien Supérieur en Gestion des Systèmes d'Information",
+				"school": "Institut Universitaire Catholique Sainte Thérèse de Yaoundé (INUCASTY)",
+				"where": "Yaoundé, Cameroun",
+				"when": "de septembre 2020 à juillet 2022"
+			},
+			{
+				"degree": "Baccalauréat série C (option Math/Physique/Chimie)",
+				"school": "Lycée Mgr. BESSIEUX",
+				"where": "Libreville, Gabon",
+				"when": "d'octobre 2017 à août 2020"
+			}
+		],
+		"details": [
+			{ "text": "Libreville, Gabon" },
+			{ "text": "Téléphone : +241 77 83 49 10" },
+			{ "text": "Whatsapp : +250 791 901 792" },
+			{ "text": "sergemezui.dev@gmail.com", "href": "mailto:sergemezui.dev@gmail.com" },
+			{ "text": "https://sergemezui.dev", "href": "https://sergemezui.dev" },
+			{
+				"text": "https://linkedin.com/in/serge-mezui-127b87276",
+				"href": "https://linkedin.com/in/serge-mezui-127b87276"
+			}
+		],
+		"skills": [
+			"Développement d'API REST : PHP, Node (TypeScript), Java",
+			"Gestion de base de données : SQL",
+			"Frontend : React, Next JS, Vite JS",
+			"Applications web (SPA)",
+			"Linux, Git/GitHub, Docker"
+		],
+		"languages": ["Français (Natif)", "Anglais"],
+		"focus": ["Jeux vidéo", "Cinéma", "Sport (course à pied)", "Football", "Lecture"]
+	},
+	"zh": {
+		"lang": "zh",
+		"file": "serge-mezui-fullstack-dev-resume-zh.pdf",
+		"title": "计算机工程师 · 后端开发",
+		"sections": {
+			"profile": "简介",
+			"experience": "工作经历",
+			"education": "教育背景",
+			"details": "联系方式",
+			"skills": "技能",
+			"languages": "语言",
+			"focus": "兴趣"
+		},
+		"profile": "我是一名热爱计算机的年轻开发者，方向是 Web 开发。我做的是能解决世界各地的人的实际问题、让他们日常生活里的那些事在网上变得更简单的方案。",
+		"experience": [
+			{
+				"role": "技术总监 · 股东",
+				"where": "ETS Marie Alphoncine，加蓬利伯维尔",
+				"when": "2026 年 3 月至今",
+				"bullets": []
+			},
+			{
+				"role": "技术负责人",
+				"where": "Transit'Up Inc.，加蓬利伯维尔（远程）",
+				"when": "2023 年 4 月至今",
+				"bullets": [
+					"设计并维护公司网站 <a href=\"https://transit-up.com\">https://transit-up.com</a>；",
+					"管理开发团队与代码提交。"
+				]
+			},
+			{
+				"role": "Web 开发工程师",
+				"where": "ETS Marie Alphoncine，加蓬利伯维尔",
+				"when": "2022 年 9 月 - 2023 年 5 月",
+				"bullets": [
+					"设计公司的资产管理应用；",
+					"开发、测试并部署该 Web 应用；",
+					"维护线上运行的应用。"
+				]
+			},
+			{
+				"role": "配送员",
+				"where": "ETS Marie Alphoncine，加蓬利伯维尔",
+				"when": "2020 年 9 月 - 2021 年 3 月",
+				"bullets": ["矿泉水配送。"]
+			}
+		],
+		"education": [
+			{
+				"degree": "软件工程学士",
+				"school": "Adventist University Of Central Africa (AUCA)",
+				"where": "卢旺达基加利",
+				"when": "2024 年 1 月 - 2026 年 1 月"
+			},
+			{
+				"degree": "信息系统管理高级技师文凭 (HND)",
+				"school": "Institut Universitaire Catholique Sainte Thérèse de Yaoundé (INUCASTY)",
+				"where": "喀麦隆雅温得",
+				"when": "2020 年 9 月 - 2022 年 7 月"
+			},
+			{
+				"degree": "理科业士学位 C 类（数学 / 物理 / 化学）",
+				"school": "Lycée Mgr. BESSIEUX",
+				"where": "加蓬利伯维尔",
+				"when": "2017 年 10 月 - 2020 年 8 月"
+			}
+		],
+		"details": [
+			{ "text": "加蓬，利伯维尔" },
+			{ "text": "电话：+241 77 83 49 10" },
+			{ "text": "WhatsApp：+250 791 901 792" },
+			{ "text": "sergemezui.dev@gmail.com", "href": "mailto:sergemezui.dev@gmail.com" },
+			{ "text": "https://sergemezui.dev", "href": "https://sergemezui.dev" },
+			{
+				"text": "https://linkedin.com/in/serge-mezui-127b87276",
+				"href": "https://linkedin.com/in/serge-mezui-127b87276"
+			}
+		],
+		"skills": [
+			"REST API 开发：PHP、Node (TypeScript)、Java",
+			"数据库管理：SQL",
+			"前端：React、Next JS、Vite JS",
+			"单页 Web 应用 (SPA)",
+			"Linux、Git/GitHub、Docker"
+		],
+		"languages": ["法语（母语）", "英语"],
+		"focus": ["电子游戏", "电影", "运动（跑步）", "足球", "阅读"]
+	}
+}

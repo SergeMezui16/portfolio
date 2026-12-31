@@ -71,7 +71,7 @@ Adding a language touches seven places: `intlayer.config.ts`, `LOCALES`, every
 dictionary in `src/contents/`, a flag in `src/components/flags/` plus its row in
 `src/kernel/i18n/locale-flag.tsx`, the locale-keyed maps in
 `src/kernel/config/site.ts`, and the three tests that count locales. Mandarin
-has no resume PDF and no social card of its own; both fall back to English.
+has no social card of its own and falls back to the English one.
 
 ## Writing a post
 
@@ -150,11 +150,24 @@ surprised you.
 
 ```bash
 pnpm dev        # dev server on :3000
+pnpm resume     # re-render the three CV PDFs into public/resume/
 pnpm verify     # check + typecheck + test + build — run this before pushing
 pnpm check:fix  # biome, with fixes
 pnpm test
 pnpm build
 ```
+
+## The resume
+
+The three PDFs in `public/resume/` are generated, not uploaded. The text is
+`tools/resume/content.json`, the layout is `tools/resume/build.mjs`, and
+`pnpm resume` prints each language through headless Chrome. They came out of
+Google Slides before, which made a new phone number three manual exports and
+a Mandarin version a layout nobody owned.
+
+Fonts come from fontconfig: Lato for the Latin text, Noto Sans CJK SC for the
+Han. Noto Sans CJK has no italic, so the Mandarin dates are set upright
+rather than left to a slant the renderer invents.
 
 `src/components/ui/` is excluded from Biome so `shadcn add --diff` keeps
 working. It was reformatted once, when the whole repository moved to `#/`
@@ -173,7 +186,7 @@ imports; nothing has touched it since and nothing should.
 ## Not done
 
 - `master` → `main` rename
-- A Mandarin resume PDF and a `zh-opengraph.png`
+- A `zh-opengraph.png`
 - The Mandarin has not been read by a native speaker, articles and interface
   both
 - Generated OG images per article

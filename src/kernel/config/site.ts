@@ -22,13 +22,14 @@ export const AUTHOR = {
 } as const;
 
 /**
- * The resume, one PDF per language, served from `public/resume/`. Mandarin has
- * no PDF of its own yet, so a Chinese reader gets the English one rather than a
- * dead link; add the file here the day it exists.
+ * The resume, one PDF per language, served from `public/resume/`. The files are
+ * generated: `pnpm resume` renders `tools/resume/content.json` through Chrome,
+ * so a new phone number is one edit and one command rather than three exports.
  */
 const RESUME_FILES: Record<string, string> = {
 	en: "serge-mezui-fullstack-dev-resume-en.pdf",
 	fr: "serge-mezui-fullstack-dev-resume-fr.pdf",
+	zh: "serge-mezui-fullstack-dev-resume-zh.pdf",
 };
 
 export function resumeUrl(locale: string): string {
