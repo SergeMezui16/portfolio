@@ -42,7 +42,7 @@ const projectContent = {
 				}),
 			},
 			blog: {
-				name: t({ en: "This site", fr: "Ce site", zh: "这个站点" }),
+				name: t({ en: "SergeMezui.dev", fr: "SergeMezui.dev", zh: "SergeMezui.dev" }),
 				summary: t({
 					en: "The portfolio and the blog you are reading, in three languages.",
 					fr: "Le portfolio et le blog que vous lisez, en trois langues.",
