@@ -1,33 +1,14 @@
-import { IconProps } from "../icons";
+import type { IconProps } from "../icons";
 
+/**
+ * Glyphs only. These used to carry their own anchor, their own size and their
+ * own round purple chip, which meant the href and the colour of a link lived
+ * in a file of path data. The links and their brand colours are a table in
+ * `src/kernel/shell/social.ts` now, and these draw a shape in `currentColor`.
+ */
 export const LinkedInIcon = (props: IconProps) => (
-  <a
-    target='_blank'
-    href='https://www.linkedin.com/in/serge-mezui-127b87276'
-    className='w-10 h-10 tablet:w-14 tablet:h-14 cursor-pointer bg-primary rounded-full flex items-center justify-center'
-  >
-    <svg
-      viewBox='0 0 20 20'
-      fill='#FFFFFF'
-      width='24px'
-      version='1.1'
-      xmlns='http://www.w3.org/2000/svg'
-      {...props}
-    >
-      <title>Linkedin</title>
-      <g id='Page-1'>
-        <g
-          id='Dribbble-Light-Preview'
-          transform='translate(-180.000000, -7479.000000)'
-        >
-          <g id='icons' transform='translate(56.000000, 160.000000)'>
-            <path
-              d='M144,7339 L140,7339 L140,7332.001 C140,7330.081 139.153,7329.01 137.634,7329.01 C135.981,7329.01 135,7330.126 135,7332.001 L135,7339 L131,7339 L131,7326 L135,7326 L135,7327.462 C135,7327.462 136.255,7325.26 139.083,7325.26 C141.912,7325.26 144,7326.986 144,7330.558 L144,7339 L144,7339 Z M126.442,7323.921 C125.093,7323.921 124,7322.819 124,7321.46 C124,7320.102 125.093,7319 126.442,7319 C127.79,7319 128.883,7320.102 128.883,7321.46 C128.884,7322.819 127.79,7323.921 126.442,7323.921 L126.442,7323.921 Z M124,7339 L129,7339 L129,7326 L124,7326 L124,7339 Z'
-              id='linkedin-[#161]'
-            ></path>
-          </g>
-        </g>
-      </g>
-    </svg>
-  </a>
+	<svg fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" {...props}>
+		<title>LinkedIn</title>
+		<path d="M20,20 L16,20 L16,13.001 C16,11.081 15.153,10.01 13.634,10.01 C11.981,10.01 11,11.126 11,13.001 L11,20 L7,20 L7,7 L11,7 L11,8.462 C11,8.462 12.255,6.26 15.083,6.26 C17.912,6.26 20,7.986 20,11.558 L20,20 Z M2.442,4.921 C1.093,4.921 0,3.819 0,2.46 C0,1.102 1.093,0 2.442,0 C3.79,0 4.883,1.102 4.883,2.46 C4.884,3.819 3.79,4.921 2.442,4.921 Z M0,20 L5,20 L5,7 L0,7 Z" />
+	</svg>
 );

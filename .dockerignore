@@ -1,0 +1,34 @@
+# Everything the build makes for itself, or must never see.
+node_modules
+.git
+.github
+.output
+.nitro
+.tanstack
+.vinxi
+.wrangler
+.intlayer
+dist
+dist-ssr
+
+# Secrets and local state.
+.env
+.env.*
+*.local
+count.txt
+todos.json
+
+# Not part of the server: the resume generator needs Chrome and its PDFs are
+# already committed under public/resume/.
+tools
+
+# Editor and OS noise.
+.DS_Store
+.vscode
+.idea
+
+# Documentation and tests do not ship.
+CLAUDE.md
+README.md
+*.test.ts
+*.test.tsx

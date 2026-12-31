@@ -1,0 +1,13 @@
+{
+  "name": "Serge Mezui — Web Developer",
+  "short_name": "Serge Mezui",
+  "icons": [
+    { "src": "/favicon-16x16.png", "type": "image/png", "sizes": "16x16" },
+    { "src": "/favicon-32x32.png", "type": "image/png", "sizes": "32x32" },
+    { "src": "/logo.jpg", "type": "image/jpeg", "sizes": "512x512" }
+  ],
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#7c3aed",
+  "background_color": "#ffffff"
+}
