@@ -1,4 +1,4 @@
-import logo from "#/assets/img/photo-2026.webp";
+import logo from "#/assets/img/logo.jpg";
 import { LocalizedLink } from "#/kernel/i18n";
 import { Navbar } from "./navbar";
 import { Wordmark } from "./wordmark";
