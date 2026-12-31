@@ -41,6 +41,19 @@ const TONES: Record<Status, string> = {
 	private: "bg-muted text-muted-foreground",
 };
 
+/**
+ * What is running first, then what is being written, then what has stopped.
+ * The list is sorted by this rather than written in order, so adding a
+ * project is one entry and not a decision about where it goes.
+ */
+const ORDER: Record<Status, number> = {
+	live: 0,
+	building: 1,
+	private: 2,
+	paused: 3,
+	left: 4,
+};
+
 export const ProjectsSection = () => {
 	const t = useIntlayer("project");
 	const p = t.projects;
@@ -123,6 +136,9 @@ export const ProjectsSection = () => {
 			image: "/images/spacecoder.png",
 		},
 	];
+
+	// The array is built fresh on every render, so sorting it in place is safe.
+	data.sort((a, b) => ORDER[a.status] - ORDER[b.status]);
 
 	return (
 		<Section id="project" tone="primary">

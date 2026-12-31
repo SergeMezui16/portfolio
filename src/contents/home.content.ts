@@ -13,6 +13,13 @@ const homeContent = {
 		nickName: t({ en: "the Freak.", fr: "the Freak.", zh: "技术怪咖。" }),
 		next: t({ en: "See more", fr: "Voir plus", zh: "了解更多" }),
 		cv: t({ en: "My Resume", fr: "Mon CV", zh: "我的简历" }),
+		photo: {
+			open: t({
+				en: "See the photo full size",
+				fr: "Voir la photo en grand",
+				zh: "查看大图",
+			}),
+		},
 	},
 } satisfies Dictionary;
 

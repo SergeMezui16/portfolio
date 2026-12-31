@@ -1,8 +1,8 @@
 import { useIntlayer } from "react-intlayer";
-import photo from "#/assets/img/photo-2026.webp";
 import { MotionDiv } from "#/components/motion";
 import { Button } from "#/components/ui/button";
 import { LocalizedLink } from "#/kernel/i18n";
+import { Portrait } from "./portrait";
 
 export const HeroSection = () => {
 	const t = useIntlayer("home");
@@ -11,13 +11,7 @@ export const HeroSection = () => {
 		<div className="container flex min-h-dvh items-center justify-center pt-24 pb-32" id="home">
 			<div className="flex flex-col items-center gap-10 tablet:flex-row tablet:gap-16">
 				<MotionDiv className="flex w-full items-center justify-center">
-					<img
-						alt="Serge Mezui"
-						className="size-31 rounded-full object-cover shadow-lg shadow-primary/40 transition-transform duration-300 ease-out hover:scale-105 tablet:size-62 desktop:size-80"
-						height={800}
-						src={photo}
-						width={800}
-					/>
+					<Portrait name={t.name.value} />
 				</MotionDiv>
 				<MotionDiv className="flex w-full flex-col gap-6 text-center tablet:gap-4 tablet:text-end">
 					<h1 className="text-balance font-bold text-4xl tablet:text-6xl desktop:text-7xl">
