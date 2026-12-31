@@ -68,6 +68,23 @@ const THEMES = { light: "github-light", dark: "github-dark" } as const;
 /** Words a minute. Deliberately conservative: these are technical posts. */
 const WORDS_PER_MINUTE = 200;
 
+/**
+ * Han characters a minute. Mandarin puts no spaces between words, so counting
+ * whitespace reports a thousand characters as a hundred words and every
+ * article as a one minute read.
+ */
+const CHARACTERS_PER_MINUTE = 350;
+
+/** The Han ranges the articles actually use, including the compatibility block. */
+const HAN = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]/g;
+
+/**
+ * Chinese punctuation. It is dropped rather than counted: left in, a full stop
+ * with no space around it reads as a word of its own and inflates the count by
+ * a third.
+ */
+const HAN_PUNCTUATION = /[\u3000-\u303f\ufe10-\ufe1f\uff01-\uff65]/g;
+
 /** What the sanitiser lets through: Shiki's own markup, and nothing more. */
 const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
 	allowedTags: [
@@ -107,19 +124,24 @@ const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
 	},
 };
 
-/** A heading id a URL fragment can carry: lowercase, accents folded, dashes. */
+/**
+ * A heading id a URL fragment can carry: lowercase, accents folded, dashes.
+ * Han characters are kept rather than stripped, because dropping them leaves a
+ * Mandarin heading with an empty id and a summary whose links go nowhere.
+ */
 export function slugify(text: string): string {
 	return text
 		.normalize("NFD")
 		.replace(/[\u0300-\u036f]/g, "")
 		.toLowerCase()
-		.replace(/[^a-z0-9]+/g, "-")
+		.replace(/[^a-z0-9\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]+/g, "-")
 		.replace(/^-+|-+$/g, "");
 }
 
 /**
  * How long the post takes to read, from the prose alone. Code blocks are cut
  * out first: nobody reads a shell transcript at two hundred words a minute.
+ * Han characters are counted on their own, a word is not a unit in Mandarin.
  */
 export function readingTimeOf(markdown: string): {
 	words: number;
@@ -130,8 +152,17 @@ export function readingTimeOf(markdown: string): {
 		.replace(/`[^`]*`/g, " ")
 		.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
 		.replace(/[#>*_~|-]/g, " ");
-	const words = prose.split(/\s+/).filter(Boolean).length;
-	return { words, minutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)) };
+	const characters = prose.match(HAN)?.length ?? 0;
+	const words = prose
+		.replace(HAN, " ")
+		.replace(HAN_PUNCTUATION, " ")
+		.split(/\s+/)
+		.filter(Boolean).length;
+	const minutes = Math.max(
+		1,
+		Math.round(words / WORDS_PER_MINUTE + characters / CHARACTERS_PER_MINUTE),
+	);
+	return { words: words + characters, minutes };
 }
 
 /**
@@ -190,7 +221,8 @@ function buildMarked(highlighter: Highlighter, headings: PostHeading[]): Marked 
 				const depth = token.depth;
 				const text = this.parser.parseInline(token.tokens);
 				const plain = token.text.replace(/<[^>]+>/g, "");
-				const base = slugify(plain);
+				// A heading of nothing but punctuation would slug to an empty id.
+				const base = slugify(plain) || "section";
 				const count = seen.get(base) ?? 0;
 				seen.set(base, count + 1);
 				const id = count === 0 ? base : `${base}-${count}`;

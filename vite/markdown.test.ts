@@ -13,6 +13,18 @@ describe("slugify", () => {
 	it("leaves no dash hanging at either end", () => {
 		expect(slugify("  Hello?  ")).toBe("hello");
 	});
+
+	it("keeps Han characters, so a Mandarin heading still gets an id", () => {
+		expect(slugify("\u6211\u8981\u7684\u662f\u4ec0\u4e48")).toBe(
+			"\u6211\u8981\u7684\u662f\u4ec0\u4e48",
+		);
+	});
+
+	it("joins Han and Latin across the punctuation between them", () => {
+		expect(slugify("\u4e00\u4e2a\u6e90\uff0cTanStack Router")).toBe(
+			"\u4e00\u4e2a\u6e90-tanstack-router",
+		);
+	});
 });
 
 describe("readingTimeOf", () => {
@@ -32,6 +44,14 @@ describe("readingTimeOf", () => {
 
 	it("counts a link by its text, not its URL", () => {
 		expect(readingTimeOf("see [the docs](https://example.com/a/b/c)").words).toBe(3);
+	});
+
+	it("counts Han characters one by one, not by the spaces between them", () => {
+		// A thousand characters with no spaces would otherwise read as a handful
+		// of words and report one minute for every Mandarin article.
+		const prose = "\u5b83\u80fd\u7528\u3002".repeat(250);
+		expect(readingTimeOf(prose).words).toBe(750);
+		expect(readingTimeOf(prose).minutes).toBe(2);
 	});
 });
 

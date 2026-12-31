@@ -75,9 +75,9 @@ has no resume PDF and no social card of its own; both fall back to English.
 
 ## Writing a post
 
-Create `content/blog/<slug>.en.md` and `content/blog/<slug>.fr.md`, same slug,
-one file per language. A reader gets their own language when it exists and the
-English one otherwise, with a notice on the page saying so.
+Create `content/blog/<slug>.<locale>.md`, same slug, one file per language.
+The four articles exist in all three. A reader gets their own language when it
+exists and the English one otherwise, with a notice on the page saying so.
 
 ```yaml
 ---
@@ -93,6 +93,12 @@ draft: false
 Markdown is compiled by `vite/markdown.ts` **at build time**: frontmatter with
 gray-matter, HTML with marked, highlighting with shiki (both themes at once,
 as CSS variables), then sanitize-html. No markdown parser reaches the browser.
+
+Two things there are Han-aware and have to stay that way. `slugify` keeps Han
+characters instead of folding them away, or a Mandarin heading gets an empty
+id and the summary links go nowhere. `readingTimeOf` counts Han characters on
+their own at 350 a minute and drops Chinese punctuation, because splitting on
+whitespace reports a thousand characters as a hundred words.
 
 ### How an article is written
 
@@ -152,6 +158,5 @@ imports; nothing has touched it since and nothing should.
 
 - `master` → `main` rename
 - A Mandarin resume PDF and a `zh-opengraph.png`
-- Mandarin translations of the articles (a Chinese reader gets the English)
 - Generated OG images per article
 - Pagination on the blog list (fine under ~20 posts)
