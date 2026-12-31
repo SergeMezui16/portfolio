@@ -39,11 +39,16 @@ const blogContent = {
 		 * here falls back to its slug, so a new article never breaks the list.
 		 */
 		tags: {
+			ai: t({ en: "AI", fr: "IA", zh: "AI" }),
+			api: t({ en: "API", fr: "API", zh: "API" }),
 			architecture: t({ en: "Architecture", fr: "Architecture", zh: "架构" }),
+			auth: t({ en: "Authentication", fr: "Authentification", zh: "身份认证" }),
 			caddy: t({ en: "Caddy", fr: "Caddy", zh: "Caddy" }),
 			devops: t({ en: "DevOps", fr: "DevOps", zh: "运维" }),
 			docker: t({ en: "Docker", fr: "Docker", zh: "Docker" }),
 			i18n: t({ en: "i18n", fr: "i18n", zh: "国际化" }),
+			payment: t({ en: "Payment", fr: "Paiement", zh: "支付" }),
+			performance: t({ en: "Performance", fr: "Performance", zh: "性能" }),
 			php: t({ en: "PHP", fr: "PHP", zh: "PHP" }),
 			react: t({ en: "React", fr: "React", zh: "React" }),
 			symfony: t({ en: "Symfony", fr: "Symfony", zh: "Symfony" }),

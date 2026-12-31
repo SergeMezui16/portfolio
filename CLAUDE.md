@@ -76,8 +76,14 @@ has no resume PDF and no social card of its own; both fall back to English.
 ## Writing a post
 
 Create `content/blog/<slug>.<locale>.md`, same slug, one file per language.
-The four articles exist in all three. A reader gets their own language when it
-exists and the English one otherwise, with a notice on the page saying so.
+The ten articles exist in all three. Six of them are a project each, read
+from its repository: what it does, what it cost, where it stopped. A reader
+gets their own language when it exists and the English one otherwise, with a
+notice on the page saying so.
+
+A title or an excerpt holding `: ` has to be quoted. gray-matter parses the
+frontmatter as YAML, and an unquoted scalar with a colon in it is a mapping
+the build refuses. French spaces its colon, so `question : la` breaks too.
 
 ```yaml
 ---
