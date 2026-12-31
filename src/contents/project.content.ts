@@ -67,8 +67,8 @@ const projectContent = {
 					zh: "用 Spotify 登录，看看你真正在听什么：三个时间段里的热门单曲和艺人、播放队列，还有此刻正在放的那首和它的进度条。基于官方 Web API SDK，缓存交给 TanStack Query，所以在几个标签页之间切换不用再发请求。图表用的是 Recharts。",
 				}),
 			},
-			djambo: {
-				name: t({ en: "Djambo", fr: "Djambo", zh: "Djambo" }),
+			fc241: {
+				name: t({ en: "FC241", fr: "FC241", zh: "FC241" }),
 				summary: t({
 					en: "Draws players at random and makes up the teams.",
 					fr: "Tire les joueurs au hasard et compose les équipes.",

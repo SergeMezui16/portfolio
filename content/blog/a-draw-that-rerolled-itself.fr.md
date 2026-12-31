@@ -1,12 +1,12 @@
 ---
 title: "Un tirage qui se relançait tout seul"
 date: 2026-09-15
-excerpt: "Djambo tire un joueur au sort avant un match. Toute l'application tient dans un hook et une clé localStorage, et le bug qui s'y cachait m'a appris plus sur React que le reste du code."
+excerpt: "FC241 tire un joueur au sort avant un match. Toute l'application tient dans un hook et une clé localStorage, et le bug qui s'y cachait m'a appris plus sur React que le reste du code."
 tags: [react, typescript]
 locale: fr
 ---
 
-Djambo existe parce qu'une dispute avant un match de foot prend dix minutes et qu'un tirage en prend dix secondes. On tape les noms, il en choisit un, tout le monde accepte parce que c'est la machine qui l'a fait.
+FC241 existe parce qu'une dispute avant un match de foot prend dix minutes et qu'un tirage en prend dix secondes. On tape les noms, il en choisit un, tout le monde accepte parce que c'est la machine qui l'a fait.
 
 Pas de serveur, pas de compte, pas de base de données. Les joueurs vivent dans `localStorage` :
 
@@ -60,6 +60,6 @@ Le correctif est de tirer à l'ouverture de la boîte de dialogue, pas au dessin
 
 ## À quoi ça sert
 
-Djambo est assez petit pour se lire d'une traite, et c'est pour ça que ces trois erreurs valent d'être notées. Dans un gros code, le tirage qui se relance aurait été un ticket que personne n'arrive à reproduire. Ici c'est six lignes, et on voit toute la forme de l'erreur d'un coup.
+FC241 est assez petit pour se lire d'une traite, et c'est pour ça que ces trois erreurs valent d'être notées. Dans un gros code, le tirage qui se relance aurait été un ticket que personne n'arrive à reproduire. Ici c'est six lignes, et on voit toute la forme de l'erreur d'un coup.
 
 L'habitude utile qu'il m'a laissée : quand quelque chose doit arriver exactement une fois, dites-le à voix haute, puis vérifiez que l'endroit où vous l'avez écrit est un endroit qui s'exécute exactement une fois.

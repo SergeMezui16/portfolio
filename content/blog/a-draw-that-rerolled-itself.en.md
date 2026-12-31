@@ -1,12 +1,12 @@
 ---
 title: "A Draw That Re-rolled Itself"
 date: 2026-09-15
-excerpt: "Djambo picks a player at random before a match. The whole application is one hook and a localStorage key, and the bug in it taught me more about React than the rest of the code did."
+excerpt: "FC241 picks a player at random before a match. The whole application is one hook and a localStorage key, and the bug in it taught me more about React than the rest of the code did."
 tags: [react, typescript]
 locale: en
 ---
 
-Djambo exists because an argument before a football match takes ten minutes and a draw takes ten seconds. You type in the names, it picks one, everybody accepts it because the machine did it.
+FC241 exists because an argument before a football match takes ten minutes and a draw takes ten seconds. You type in the names, it picks one, everybody accepts it because the machine did it.
 
 There is no server, no account and no database. The players live in `localStorage`:
 
@@ -60,6 +60,6 @@ The fix is to pick when the dialog opens, not when the component draws, and to h
 
 ## What it is for
 
-Djambo is small enough to read in one sitting, which is why these three mistakes are worth writing down. In a large codebase the re-rolling draw would have been a ticket nobody could reproduce. Here it is six lines, and you can see the whole shape of the error at once.
+FC241 is small enough to read in one sitting, which is why these three mistakes are worth writing down. In a large codebase the re-rolling draw would have been a ticket nobody could reproduce. Here it is six lines, and you can see the whole shape of the error at once.
 
 The useful habit it left me: when something must happen exactly once, say so out loud, and then check that the place you wrote it is a place that runs exactly once.
